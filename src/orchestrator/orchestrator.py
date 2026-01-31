@@ -447,12 +447,13 @@ class MigrationOrchestrator:
             # Cleanup resources
             self.state.checkpoint()
 
-    def rollback(self, migration_id: int) -> bool:
+    def rollback(self, migration_id: int, keep_images: bool = True) -> bool:
         """
         Rollback migration
 
         Args:
             migration_id: Migration ID
+            keep_images: Whether to keep uploaded images (default: True)
 
         Returns:
             Whether successful
@@ -461,6 +462,7 @@ class MigrationOrchestrator:
 
         # Get all created pages
         page_ids = self.state.get_created_pages(migration_id)
+        logger.info(f"Found {len(page_ids)} pages to delete")
 
         success_count = 0
         fail_count = 0
@@ -469,14 +471,20 @@ class MigrationOrchestrator:
             try:
                 self.notion.delete_page(page_id)
                 success_count += 1
+                logger.info(f"Deleted page {page_id}")
             except Exception as e:
                 logger.error(f"Failed to delete page {page_id}: {e}")
                 fail_count += 1
 
         logger.info(f"Rollback complete: {success_count} deleted, {fail_count} failed")
 
-        # Cleanup database records
-        self.state.delete_migration(migration_id)
+        # Cleanup database records (but keep images if requested)
+        self.state.delete_migration(migration_id, keep_images=keep_images)
+
+        if keep_images:
+            logger.info("Image uploads preserved for reuse")
+        else:
+            logger.info("Image upload records deleted")
 
         return fail_count == 0
 

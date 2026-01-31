@@ -418,12 +418,13 @@ class StateManager:
         """, (migration_id,))
         return [row[0] for row in cursor.fetchall()]
 
-    def delete_migration(self, migration_id: int) -> None:
+    def delete_migration(self, migration_id: int, keep_images: bool = True) -> None:
         """
         Delete migration record.
 
         Args:
             migration_id: Migration ID
+            keep_images: Whether to keep image upload records (default: True)
         """
         self.conn.execute("""
             DELETE FROM page_mappings WHERE migration_id = ?
@@ -431,6 +432,13 @@ class StateManager:
         self.conn.execute("""
             DELETE FROM files WHERE migration_id = ?
         """, (migration_id,))
+
+        # Only delete images if explicitly requested
+        if not keep_images:
+            self.conn.execute("""
+                DELETE FROM images
+            """)
+
         self.conn.execute("""
             DELETE FROM migrations WHERE id = ?
         """, (migration_id,))
