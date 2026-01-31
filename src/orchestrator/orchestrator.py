@@ -263,23 +263,189 @@ class MigrationOrchestrator:
 
         logger.info(f"Resuming migration #{migration_id}")
 
-        # Get current phase
-        current_phase = self.state.get_current_phase(migration_id)
+        try:
+            # Get current phase
+            current_phase = self.state.get_current_phase(migration_id)
+            logger.info(f"Current phase: {current_phase.value}")
 
-        # Load completed data
-        self.page_id_map = self.state.get_page_mappings(migration_id)
-        self.upload_map = self.state.get_image_uploads(migration_id)
+            # Load completed data
+            self.page_id_map = self.state.get_page_mappings(migration_id)
+            self.upload_map = self.state.get_image_uploads(migration_id)
+            logger.info(f"Loaded {len(self.page_id_map)} page mappings, {len(self.upload_map)} image uploads")
 
-        # Continue from current phase
-        if current_phase == MigrationPhase.SCANNING:
-            return self.run_migration()
-        elif current_phase == MigrationPhase.PARSING:
+            # Get scanned files
             files = self.state.get_scanned_files(migration_id)
-            parsed_data = self._phase_parse(files)
-            # Continue subsequent phases...
-        # ... other phases
+            logger.info(f"Loaded {len(files)} scanned files")
 
-        return self._generate_report()
+            # Continue from current phase
+            if current_phase == MigrationPhase.SCANNING:
+                logger.info("Resuming from SCANNING phase")
+                return self.run_migration()
+
+            elif current_phase == MigrationPhase.PARSING:
+                logger.info("Resuming from PARSING phase")
+                parsed_data = self._phase_parse(files)
+                logger.info(f"Parsed {len(parsed_data)} files")
+
+                # Continue to image upload
+                logger.info("\n" + "="*60)
+                logger.info("Phase 3: Uploading Images")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.UPLOADING_IMAGES)
+                self.upload_map = self._phase_upload_images(parsed_data)
+                logger.info(f"Uploaded {len(self.upload_map)} images")
+
+                # Continue to create pages
+                logger.info("\n" + "="*60)
+                logger.info("Phase 4: Creating Pages")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.CREATING_PAGES)
+                self.page_id_map = self._phase_create_pages(files)
+                logger.info(f"Created {len(self.page_id_map)} pages")
+
+                # Continue to populate content
+                logger.info("\n" + "="*60)
+                logger.info("Phase 5: Populating Content")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.POPULATING_CONTENT)
+                self._phase_populate_content(parsed_data)
+                logger.info(f"Populated content")
+
+                # Verify
+                logger.info("\n" + "="*60)
+                logger.info("Phase 6: Verifying")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.VERIFYING)
+                verification = self._phase_verify()
+                logger.info(f"Verification complete")
+
+            elif current_phase == MigrationPhase.UPLOADING_IMAGES:
+                logger.info("Resuming from UPLOADING_IMAGES phase")
+                # Re-parse files to get parsed data
+                parsed_data = {}
+                for file in files:
+                    try:
+                        with open(file.path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+                        parsed = self.parser.parse(content)
+                        parsed_data[file.path] = parsed
+                    except Exception as e:
+                        logger.error(f"Failed to parse {file.path}: {e}")
+
+                logger.info(f"Re-parsed {len(parsed_data)} files")
+
+                # Continue image upload (will skip already uploaded)
+                logger.info("\n" + "="*60)
+                logger.info("Phase 3: Uploading Images (continuing)")
+                logger.info("="*60)
+                self.upload_map = self._phase_upload_images(parsed_data)
+                logger.info(f"Uploaded {len(self.upload_map)} images")
+
+                # Continue to create pages
+                logger.info("\n" + "="*60)
+                logger.info("Phase 4: Creating Pages")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.CREATING_PAGES)
+                self.page_id_map = self._phase_create_pages(files)
+                logger.info(f"Created {len(self.page_id_map)} pages")
+
+                # Continue to populate content
+                logger.info("\n" + "="*60)
+                logger.info("Phase 5: Populating Content")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.POPULATING_CONTENT)
+                self._phase_populate_content(parsed_data)
+                logger.info(f"Populated content")
+
+                # Verify
+                logger.info("\n" + "="*60)
+                logger.info("Phase 6: Verifying")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.VERIFYING)
+                verification = self._phase_verify()
+                logger.info(f"Verification complete")
+
+            elif current_phase == MigrationPhase.CREATING_PAGES:
+                logger.info("Resuming from CREATING_PAGES phase")
+                # Re-parse files
+                parsed_data = {}
+                for file in files:
+                    try:
+                        with open(file.path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+                        parsed = self.parser.parse(content)
+                        parsed_data[file.path] = parsed
+                    except Exception as e:
+                        logger.error(f"Failed to parse {file.path}: {e}")
+
+                # Continue to create pages
+                logger.info("\n" + "="*60)
+                logger.info("Phase 4: Creating Pages (continuing)")
+                logger.info("="*60)
+                self.page_id_map = self._phase_create_pages(files)
+                logger.info(f"Created {len(self.page_id_map)} pages")
+
+                # Continue to populate content
+                logger.info("\n" + "="*60)
+                logger.info("Phase 5: Populating Content")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.POPULATING_CONTENT)
+                self._phase_populate_content(parsed_data)
+                logger.info(f"Populated content")
+
+                # Verify
+                logger.info("\n" + "="*60)
+                logger.info("Phase 6: Verifying")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.VERIFYING)
+                verification = self._phase_verify()
+                logger.info(f"Verification complete")
+
+            elif current_phase == MigrationPhase.POPULATING_CONTENT:
+                logger.info("Resuming from POPULATING_CONTENT phase")
+                # Re-parse files
+                parsed_data = {}
+                for file in files:
+                    try:
+                        with open(file.path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+                        parsed = self.parser.parse(content)
+                        parsed_data[file.path] = parsed
+                    except Exception as e:
+                        logger.error(f"Failed to parse {file.path}: {e}")
+
+                # Continue to populate content
+                logger.info("\n" + "="*60)
+                logger.info("Phase 5: Populating Content (continuing)")
+                logger.info("="*60)
+                self._phase_populate_content(parsed_data)
+                logger.info(f"Populated content")
+
+                # Verify
+                logger.info("\n" + "="*60)
+                logger.info("Phase 6: Verifying")
+                logger.info("="*60)
+                self.state.update_phase(self.migration_id, MigrationPhase.VERIFYING)
+                verification = self._phase_verify()
+                logger.info(f"Verification complete")
+
+            # Complete
+            self.state.update_phase(self.migration_id, MigrationPhase.COMPLETED)
+            logger.info("\n" + "="*60)
+            logger.info("Migration Resumed and Completed Successfully!")
+            logger.info("="*60)
+
+            return self._generate_report()
+
+        except Exception as e:
+            logger.critical(f"Resume failed: {e}", exc_info=True)
+            if self.migration_id:
+                self.state.update_phase(self.migration_id, MigrationPhase.FAILED)
+            raise
+
+        finally:
+            # Cleanup resources
+            self.state.checkpoint()
 
     def rollback(self, migration_id: int) -> bool:
         """
