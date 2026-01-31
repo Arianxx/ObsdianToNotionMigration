@@ -725,3 +725,77 @@ Test migration completed successfully!
 2026-02-01 03:14:50,667 - src.orchestrator.orchestrator - INFO - Image uploads preserved for reuse
 2026-02-01 03:14:50,668 - __main__ - INFO - 
 Rollback of migration #11 completed successfully
+2026-02-01 03:19:47,874 - __main__ - INFO - Initializing modules...
+2026-02-01 03:19:47,937 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:19:47,937 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:19:47,937 - __main__ - INFO - STARTING TEST MIGRATION
+2026-02-01 03:19:47,937 - __main__ - INFO - ======================================================================
+2026-02-01 03:19:47,937 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 03:19:47,937 - __main__ - INFO - Test Path: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking
+2026-02-01 03:19:47,937 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 03:19:47,937 - __main__ - INFO - Dry Run: False
+2026-02-01 03:19:50,948 - __main__ - INFO - Testing with 3 files from folder: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking
+2026-02-01 03:19:50,950 - src.orchestrator.orchestrator - INFO - Starting test migration #12
+2026-02-01 03:19:50,950 - src.orchestrator.orchestrator - INFO - Testing with 3 files
+2026-02-01 03:19:50,950 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 03:19:50,955 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:19:50,956 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 03:19:50,956 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:19:51,001 - src.orchestrator.orchestrator - INFO - Parsed 3 files
+2026-02-01 03:19:51,001 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:19:51,001 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 03:19:51,001 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - Reusing existing upload for: IMG_2085.jpeg
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - Reusing existing upload for: IMG_2086.jpeg
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - Reusing existing upload for: IMG_2088.jpeg
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - All 3 images already uploaded, skipping upload phase
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - Uploaded 3 images
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - Phase 4: Creating Pages
+2026-02-01 03:19:51,002 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:19:51,003 - src.orchestrator.orchestrator - INFO - Parsed content not available in state, skipping topological sort
+2026-02-01 03:19:51,003 - src.orchestrator.orchestrator - INFO - Creating folder structure: 2 folders
+2026-02-01 03:19:51,815 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/blocks/2f65f71878e580f68cb6d77f8c611f86/children "HTTP/1.1 200 OK"
+2026-02-01 03:19:52,337 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:19:52,338 - src.orchestrator.orchestrator - INFO - Created folder page: Areas
+2026-02-01 03:19:52,879 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/blocks/2f95f718-78e5-812b-a87f-ee7c17dc3998/children "HTTP/1.1 200 OK"
+2026-02-01 03:19:54,439 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:19:54,441 - src.orchestrator.orchestrator - INFO - Created folder page: Areas/Cooking
+2026-02-01 03:19:54,744 - src.orchestrator.orchestrator - INFO - Creating 3 file pages
+2026-02-01 03:19:55,391 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:19:56,276 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:20:01,844 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:20:02,156 - src.orchestrator.orchestrator - INFO - Created 2 folder pages and 3 file pages
+2026-02-01 03:20:02,157 - src.orchestrator.orchestrator - INFO - Created 3 pages
+2026-02-01 03:20:02,157 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:20:02,157 - src.orchestrator.orchestrator - INFO - Phase 5: Populating Content
+2026-02-01 03:20:02,158 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:20:12,600 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-8187-8a7c-d3f951242db5/children "HTTP/1.1 200 OK"
+2026-02-01 03:20:13,150 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-819f-8e0a-e9b3ee8b1fcb/children "HTTP/1.1 400 Bad Request"
+2026-02-01 03:20:14,541 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-819f-8e0a-e9b3ee8b1fcb/children "HTTP/1.1 400 Bad Request"
+2026-02-01 03:20:15,974 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-819f-8e0a-e9b3ee8b1fcb/children "HTTP/1.1 400 Bad Request"
+2026-02-01 03:20:15,975 - src.orchestrator.orchestrator - ERROR - Failed to populate /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking/做菜日记.md: Content creation Failed. Fix the following: 
+Invalid URL for link.
+2026-02-01 03:20:15,979 - src.orchestrator.orchestrator - INFO - Populated content
+2026-02-01 03:20:15,979 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:20:15,979 - src.orchestrator.orchestrator - INFO - Phase 6: Verifying
+2026-02-01 03:20:15,979 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:20:16,282 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-8187-8a7c-d3f951242db5 "HTTP/1.1 200 OK"
+2026-02-01 03:20:16,589 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-819f-8e0a-e9b3ee8b1fcb "HTTP/1.1 200 OK"
+2026-02-01 03:20:19,764 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-81b7-82f0-d109d84a5321 "HTTP/1.1 200 OK"
+2026-02-01 03:20:19,765 - src.orchestrator.orchestrator - INFO - Verification complete
+2026-02-01 03:20:19,767 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:20:19,767 - src.orchestrator.orchestrator - INFO - Test Migration Completed Successfully!
+2026-02-01 03:20:19,767 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:20:19,770 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 03:20:19,771 - __main__ - INFO - 
+Report saved to: test_migration_report.json
+2026-02-01 03:20:19,771 - __main__ - INFO - 
+Test migration completed successfully!

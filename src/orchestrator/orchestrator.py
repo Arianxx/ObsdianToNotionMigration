@@ -829,6 +829,12 @@ class MigrationOrchestrator:
                     upload_map=self.upload_map
                 )
 
+                # Debug: log blocks for troubleshooting
+                if logger.isEnabledFor(logging.DEBUG):
+                    import json
+                    logger.debug(f"Generated blocks for {file_name}:")
+                    logger.debug(json.dumps(blocks, indent=2, ensure_ascii=False))
+
                 # Add in batches (100 blocks/request)
                 for i in range(0, len(blocks), 100):
                     batch = blocks[i:i+100]

@@ -54,8 +54,12 @@ class NotionConverter:
             >>> blocks[0]['type']
             'paragraph'
         """
+        # IMPORTANT: Replace images BEFORE replacing wikilinks
+        # This prevents ![[image.png]] from being converted to broken links
+        content = self._replace_image_syntax(parsed.body, parsed.images, upload_map)
+
         # Replace wikilinks with Notion links
-        content = self._replace_wikilinks(parsed.body, page_id_map)
+        content = self._replace_wikilinks(content, page_id_map)
 
         # Parse Markdown into tokens
         tokens = self.md.parse(content)
@@ -103,10 +107,98 @@ class NotionConverter:
             else:
                 i += 1
 
-        # Replace images with Notion image blocks
-        blocks = self._replace_images(blocks, parsed.images, upload_map)
+        # Convert image markers to Notion image blocks
+        blocks = self._convert_image_markers(blocks)
 
         return blocks
+
+    def _convert_image_markers(self, blocks: List[Dict]) -> List[Dict]:
+        """
+        Convert __NOTION_IMAGE__file_id__ markers to Notion image blocks.
+
+        Args:
+            blocks: List of Notion blocks that may contain image markers
+
+        Returns:
+            List of blocks with image markers converted to image blocks
+        """
+        new_blocks = []
+        image_marker_pattern = r'__NOTION_IMAGE__([^_]+)__'
+
+        for block in blocks:
+            # Check if block contains image markers in its text content
+            block_text = self._extract_block_text(block)
+
+            if not block_text or '__NOTION_IMAGE__' not in block_text:
+                new_blocks.append(block)
+                continue
+
+            # Split by image markers
+            parts = re.split(image_marker_pattern, block_text)
+
+            for i, part in enumerate(parts):
+                part = part.strip()
+                if not part:
+                    continue
+
+                # Odd indices are file_ids (captured groups)
+                if i % 2 == 1:
+                    # This is a file_id, create image block
+                    new_blocks.append({
+                        "type": "image",
+                        "image": {
+                            "type": "file",
+                            "file": {
+                                "file_id": part
+                            }
+                        }
+                    })
+                else:
+                    # This is text, create appropriate block
+                    if part:
+                        block_type = block["type"]
+                        if block_type == "paragraph":
+                            new_blocks.append({
+                                "type": "paragraph",
+                                "paragraph": {
+                                    "rich_text": self._build_rich_text(part)
+                                }
+                            })
+                        elif block_type.endswith("_list_item"):
+                            new_blocks.append({
+                                "type": block_type,
+                                block_type: {
+                                    "rich_text": self._build_rich_text(part)
+                                }
+                            })
+                        else:
+                            # For other block types, keep original
+                            new_blocks.append(block)
+
+        return new_blocks
+
+    def _extract_block_text(self, block: Dict) -> str:
+        """
+        Extract text content from a block.
+
+        Args:
+            block: Notion block dictionary
+
+        Returns:
+            Combined text content from the block
+        """
+        block_type = block["type"]
+
+        if block_type == "paragraph":
+            rich_text = block.get("paragraph", {}).get("rich_text", [])
+        elif block_type.endswith("_list_item"):
+            rich_text = block.get(block_type, {}).get("rich_text", [])
+        elif block_type.startswith("heading_"):
+            rich_text = block.get(block_type, {}).get("rich_text", [])
+        else:
+            return ""
+
+        return "".join([rt.get("text", {}).get("content", "") for rt in rich_text])
 
     def _create_heading(self, level: int, content: str) -> Dict:
         """
@@ -360,106 +452,42 @@ class NotionConverter:
         pattern = r'\[\[([^\]|#]+)(?:#([^\]|]+))?(?:\|([^\]]+))?\]\]'
         return re.sub(pattern, replace, content)
 
-    def _replace_images(
+    def _replace_image_syntax(
         self,
-        blocks: List[Dict],
+        content: str,
         images: List[ImageRef],
         upload_map: Dict[str, str]
-    ) -> List[Dict]:
+    ) -> str:
         """
-        Replace image references with Notion image blocks.
+        Replace Obsidian image syntax with placeholder markers.
 
-        Detects paragraphs containing ![[image]] references and converts them
-        to proper Notion image blocks using uploaded file IDs.
+        Converts ![[image.png]] to special markers that will be converted
+        to Notion image blocks after markdown parsing.
 
         Args:
-            blocks: List of Notion blocks
+            content: Markdown content with image references
             images: List of ImageRef objects from parser
             upload_map: Mapping of local paths to Notion upload IDs
 
         Returns:
-            List of blocks with images replaced by image blocks
+            Content with image syntax replaced by markers
         """
-        new_blocks = []
-
-        # Create a map of image filenames to upload IDs for quick lookup
+        # Create a map of image filenames to upload IDs
         image_upload_map = {}
         for img_ref in images:
             if img_ref.resolved_path and img_ref.resolved_path in upload_map:
                 image_upload_map[img_ref.file_name] = upload_map[img_ref.resolved_path]
 
-        for block in blocks:
-            if block["type"] == "paragraph":
-                # Get paragraph text content
-                rich_text = block["paragraph"]["rich_text"]
-                if not rich_text:
-                    new_blocks.append(block)
-                    continue
-
-                # Combine all text content
-                full_text = "".join([rt.get("text", {}).get("content", "") for rt in rich_text])
-
-                # Find all image references: ![[image.png]]
-                image_pattern = r'!\[\[([^\]]+)\]\]'
-                matches = list(re.finditer(image_pattern, full_text))
-
-                if not matches:
-                    # No images in this paragraph
-                    new_blocks.append(block)
-                    continue
-
-                # Split paragraph by images
-                last_end = 0
-                for match in matches:
-                    # Add text before image (if any)
-                    text_before = full_text[last_end:match.start()].strip()
-                    if text_before:
-                        new_blocks.append({
-                            "type": "paragraph",
-                            "paragraph": {
-                                "rich_text": self._build_rich_text(text_before)
-                            }
-                        })
-
-                    # Add image block
-                    image_filename = match.group(1)
-                    if image_filename in image_upload_map:
-                        file_id = image_upload_map[image_filename]
-                        # Use file_id from Notion file upload API
-                        new_blocks.append({
-                            "type": "image",
-                            "image": {
-                                "type": "file",
-                                "file": {
-                                    "file_id": file_id
-                                }
-                            }
-                        })
-                    else:
-                        # Image not uploaded, add as text
-                        new_blocks.append({
-                            "type": "paragraph",
-                            "paragraph": {
-                                "rich_text": [{
-                                    "type": "text",
-                                    "text": {"content": f"[Image not found: {image_filename}]"}
-                                }]
-                            }
-                        })
-
-                    last_end = match.end()
-
-                # Add remaining text after last image (if any)
-                text_after = full_text[last_end:].strip()
-                if text_after:
-                    new_blocks.append({
-                        "type": "paragraph",
-                        "paragraph": {
-                            "rich_text": self._build_rich_text(text_after)
-                        }
-                    })
-
+        def replace_image(match):
+            image_filename = match.group(1)
+            if image_filename in image_upload_map:
+                file_id = image_upload_map[image_filename]
+                # Use a special marker that will be converted to image block
+                return f"\n\n__NOTION_IMAGE__{file_id}__\n\n"
             else:
-                new_blocks.append(block)
+                # Image not found, keep as text
+                return f"[Image not found: {image_filename}]"
 
-        return new_blocks
+        # Pattern matches: ![[image.png]]
+        pattern = r'!\[\[([^\]]+)\]\]'
+        return re.sub(pattern, replace_image, content)
