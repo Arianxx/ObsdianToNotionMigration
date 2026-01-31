@@ -361,7 +361,8 @@ class ImageUploader:
 
             # 步骤2：上传文件内容
             with open(image_path, 'rb') as f:
-                files = {'file': (filename, f)}
+                # 必须明确指定 content_type，否则 requests 会推断为 text/plain
+                files = {'file': (filename, f, content_type)}
 
                 upload_headers = {
                     "Authorization": f"Bearer {self.notion.token}",
