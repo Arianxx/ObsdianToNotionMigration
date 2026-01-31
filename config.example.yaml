@@ -7,6 +7,7 @@
 # Notion Configuration
 notion:
   # Get your integration token from: https://www.notion.so/my-integrations
+  # New format tokens start with 'ntn_', legacy tokens start with 'secret_'
   # IMPORTANT: Store in environment variable, not here!
   token: "${NOTION_TOKEN}"
 

@@ -32,8 +32,8 @@ class NotionConfig:
         errors = []
         if not self.token:
             errors.append("Notion token is required")
-        if not self.token.startswith("secret_"):
-            errors.append("Notion token should start with 'secret_'")
+        elif not (self.token.startswith("secret_") or self.token.startswith("ntn_")):
+            errors.append("Notion token should start with 'secret_' (legacy) or 'ntn_' (new format)")
         if not self.parent_page_id:
             errors.append("Notion parent_page_id is required")
         return errors
