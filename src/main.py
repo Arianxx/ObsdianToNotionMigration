@@ -248,6 +248,143 @@ def cmd_migrate(args: argparse.Namespace) -> int:
         return 1
 
 
+def cmd_test(args: argparse.Namespace) -> int:
+    """
+    Test migration with specific files or folders
+
+    Args:
+        args: Parsed command-line arguments
+
+    Returns:
+        Exit code (0 for success, 1 for failure)
+    """
+    logger = logging.getLogger(__name__)
+
+    try:
+        # Load configuration
+        logger.info(f"Loading configuration from: {args.config}")
+        config = ConfigManager.load(args.config)
+
+        # Override config for test mode
+        if args.dry_run:
+            config.migration.dry_run = True
+            logger.info("Dry-run mode enabled")
+
+        # Setup logging
+        setup_logging(config)
+
+        # Initialize modules
+        orchestrator = initialize_modules(config)
+
+        # Validate test path
+        vault_path = Path(config.vault.path)
+        test_path = vault_path / args.path
+
+        if not test_path.exists():
+            logger.error(f"Test path does not exist: {test_path}")
+            return 1
+
+        # Execute test migration
+        logger.info("\n" + "=" * 70)
+        logger.info("STARTING TEST MIGRATION")
+        logger.info("=" * 70)
+        logger.info(f"Vault: {config.vault.path}")
+        logger.info(f"Test Path: {args.path}")
+        logger.info(f"Notion Parent Page: {config.notion.parent_page_id}")
+        logger.info(f"Dry Run: {config.migration.dry_run}")
+
+        # Scan only the specified path
+        from .scanner.vault_scanner import FileMetadata
+        import os
+        import hashlib
+        from datetime import datetime
+
+        files = []
+        if test_path.is_file():
+            # Single file
+            if test_path.suffix == '.md':
+                stat = test_path.stat()
+                rel_path = os.path.relpath(test_path, vault_path)
+                folder = os.path.dirname(rel_path)
+                if folder == "":
+                    folder = "/"
+
+                # Calculate hash
+                hasher = hashlib.md5()
+                with open(test_path, 'rb') as f:
+                    for chunk in iter(lambda: f.read(4096), b""):
+                        hasher.update(chunk)
+
+                file_metadata = FileMetadata(
+                    path=str(test_path.resolve()),
+                    name=test_path.stem,
+                    size=stat.st_size,
+                    modified_at=datetime.fromtimestamp(stat.st_mtime),
+                    folder=folder,
+                    hash=hasher.hexdigest(),
+                    extension=test_path.suffix
+                )
+                files.append(file_metadata)
+                logger.info(f"Testing with 1 file: {test_path.name}")
+        else:
+            # Directory - scan all markdown files in it
+            for root, dirs, filenames in os.walk(test_path):
+                # Filter hidden directories
+                dirs[:] = [d for d in dirs if not d.startswith('.')]
+
+                for filename in filenames:
+                    if filename.endswith('.md'):
+                        file_path = os.path.join(root, filename)
+                        stat = os.stat(file_path)
+                        rel_path = os.path.relpath(file_path, vault_path)
+                        folder = os.path.dirname(rel_path)
+                        if folder == "":
+                            folder = "/"
+
+                        # Calculate hash
+                        hasher = hashlib.md5()
+                        with open(file_path, 'rb') as f:
+                            for chunk in iter(lambda: f.read(4096), b""):
+                                hasher.update(chunk)
+
+                        file_metadata = FileMetadata(
+                            path=file_path,
+                            name=Path(filename).stem,
+                            size=stat.st_size,
+                            modified_at=datetime.fromtimestamp(stat.st_mtime),
+                            folder=folder,
+                            hash=hasher.hexdigest(),
+                            extension=Path(filename).suffix
+                        )
+                        files.append(file_metadata)
+
+            logger.info(f"Testing with {len(files)} files from folder: {args.path}")
+
+        if not files:
+            logger.error("No markdown files found in test path")
+            return 1
+
+        # Run test migration with filtered files
+        report = orchestrator.run_test_migration(files, dry_run=config.migration.dry_run)
+
+        # Print report
+        print_report(report)
+
+        # Save report to file
+        report_path = Path("test_migration_report.json")
+        with open(report_path, 'w', encoding='utf-8') as f:
+            json.dump(report.to_dict(), f, indent=2, ensure_ascii=False)
+
+        logger.info(f"\nReport saved to: {report_path}")
+        logger.info("\nTest migration completed successfully!")
+
+        return 0
+
+    except Exception as e:
+        logger.critical(f"Test migration failed with error: {e}", exc_info=True)
+        return 1
+
+
 def cmd_resume(args: argparse.Namespace) -> int:
     """
     Resume interrupted migration
@@ -415,11 +552,20 @@ Examples:
   # Run in dry-run mode (no actual changes)
   python -m src.main migrate --config config.yaml --dry-run
 
+  # Test migration with a specific file
+  python -m src.main test --config config.yaml --path "Projects/README.md"
+
+  # Test migration with a specific folder
+  python -m src.main test --config config.yaml --path "Projects"
+
+  # Test in dry-run mode
+  python -m src.main test --config config.yaml --path "Projects" --dry-run
+
   # Resume interrupted migration
   python -m src.main resume --config config.yaml
 
   # Rollback a migration
-  python -m src.main rollback --config config.yaml --migration-id 1
+  python -m src.main rollback --config config.yaml --migration-id 6
 
   # Check migration status
   python -m src.main status --config config.yaml
@@ -449,6 +595,29 @@ Examples:
         '--vault-path',
         type=str,
         help='Override vault path from config'
+    )
+
+    # Test command (small-scale migration for validation)
+    test_parser = subparsers.add_parser(
+        'test',
+        help='Test migration with specific files or folders'
+    )
+    test_parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml)'
+    )
+    test_parser.add_argument(
+        '--path',
+        type=str,
+        required=True,
+        help='Specific file or folder to migrate (relative to vault root)'
+    )
+    test_parser.add_argument(
+        '--dry-run',
+        action='store_true',
+        help='Run in dry-run mode (scan and parse only)'
     )
 
     # Resume command
@@ -504,6 +673,8 @@ Examples:
     # Execute command
     if args.command == 'migrate':
         return cmd_migrate(args)
+    elif args.command == 'test':
+        return cmd_test(args)
     elif args.command == 'resume':
         return cmd_resume(args)
     elif args.command == 'rollback':

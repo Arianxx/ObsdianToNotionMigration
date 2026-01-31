@@ -245,6 +245,99 @@ class MigrationOrchestrator:
             # Cleanup resources
             self.state.checkpoint()
 
+    def run_test_migration(self, files: List[FileMetadata], dry_run: bool = False) -> MigrationReport:
+        """
+        Execute test migration with specific files
+
+        Args:
+            files: List of files to migrate
+            dry_run: Whether this is a dry run
+
+        Returns:
+            MigrationReport
+        """
+        self.start_time = datetime.now()
+
+        try:
+            # Initialize migration record
+            self.migration_id = self.state.create_migration(
+                vault_path=self.config.vault.path,
+                notion_parent_id=self.config.notion.parent_page_id
+            )
+
+            logger.info(f"Starting test migration #{self.migration_id}")
+            logger.info(f"Testing with {len(files)} files")
+            logger.info(f"Dry run: {dry_run}")
+
+            # Save file metadata
+            for file in files:
+                self.state.save_file_metadata(
+                    migration_id=self.migration_id,
+                    file_metadata=file
+                )
+
+            # Phase 2: Parse
+            logger.info("\n" + "="*60)
+            logger.info("Phase 2: Parsing Markdown")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.PARSING)
+            parsed_data = self._phase_parse(files)
+            logger.info(f"Parsed {len(parsed_data)} files")
+
+            if dry_run:
+                logger.info("\nDry run mode - stopping here")
+                return self._generate_report()
+
+            # Phase 3: Upload images
+            logger.info("\n" + "="*60)
+            logger.info("Phase 3: Uploading Images")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.UPLOADING_IMAGES)
+            self.upload_map = self._phase_upload_images(parsed_data)
+            logger.info(f"Uploaded {len(self.upload_map)} images")
+
+            # Phase 4: Create pages
+            logger.info("\n" + "="*60)
+            logger.info("Phase 4: Creating Pages")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.CREATING_PAGES)
+            self.page_id_map = self._phase_create_pages(files)
+            logger.info(f"Created {len(self.page_id_map)} pages")
+
+            # Phase 5: Populate content
+            logger.info("\n" + "="*60)
+            logger.info("Phase 5: Populating Content")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.POPULATING_CONTENT)
+            self._phase_populate_content(parsed_data)
+            logger.info(f"Populated content")
+
+            # Phase 6: Verify
+            logger.info("\n" + "="*60)
+            logger.info("Phase 6: Verifying")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.VERIFYING)
+            verification = self._phase_verify()
+            logger.info(f"Verification complete")
+
+            # Complete
+            self.state.update_phase(self.migration_id, MigrationPhase.COMPLETED)
+            logger.info("\n" + "="*60)
+            logger.info("Test Migration Completed Successfully!")
+            logger.info("="*60)
+
+            return self._generate_report()
+
+        except Exception as e:
+            logger.critical(f"Test migration failed: {e}", exc_info=True)
+            if self.migration_id:
+                self.state.update_phase(self.migration_id, MigrationPhase.FAILED)
+            raise
+
+        finally:
+            # Cleanup resources
+            self.state.checkpoint()
+
     def resume_migration(self) -> MigrationReport:
         """
         Resume interrupted migration
