@@ -687,6 +687,14 @@ class MigrationOrchestrator:
         """
         from collections import defaultdict, deque
 
+        # Quick check: if get_parsed_content is not implemented, skip sorting
+        # This avoids the expensive operation of checking all files
+        if len(files) > 0:
+            test_parsed = self.state.get_parsed_content(files[0].path)
+            if test_parsed is None:
+                logger.info("Parsed content not available in state, skipping topological sort")
+                return files
+
         # Build dependency graph
         graph = defaultdict(list)
         in_degree = defaultdict(int)
