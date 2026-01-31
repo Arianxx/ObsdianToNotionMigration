@@ -427,14 +427,6 @@ Examples:
         """
     )
 
-    # Global arguments
-    parser.add_argument(
-        '--config',
-        type=str,
-        default='config.yaml',
-        help='Path to configuration file (default: config.yaml)'
-    )
-
     # Create subparsers for commands
     subparsers = parser.add_subparsers(dest='command', help='Command to execute')
 
@@ -442,6 +434,12 @@ Examples:
     migrate_parser = subparsers.add_parser(
         'migrate',
         help='Run migration from Obsidian to Notion'
+    )
+    migrate_parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml)'
     )
     migrate_parser.add_argument(
         '--dry-run',
@@ -459,11 +457,23 @@ Examples:
         'resume',
         help='Resume interrupted migration'
     )
+    resume_parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml)'
+    )
 
     # Rollback command
     rollback_parser = subparsers.add_parser(
         'rollback',
         help='Rollback a migration (delete created pages)'
+    )
+    rollback_parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml)'
     )
     rollback_parser.add_argument(
         '--migration-id',
@@ -481,6 +491,12 @@ Examples:
     status_parser = subparsers.add_parser(
         'status',
         help='Show status of incomplete migration'
+    )
+    status_parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml)'
     )
 
     # Parse arguments
