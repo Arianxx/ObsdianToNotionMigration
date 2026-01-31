@@ -689,74 +689,82 @@ class MigrationOrchestrator:
 
         # Group files by folder
         files_by_folder = {}
+        all_folders = set()  # Track all folders including intermediate ones
+
         for file in sorted_files:
             folder = file.folder if file.folder != "/" else ""
             if folder not in files_by_folder:
                 files_by_folder[folder] = []
             files_by_folder[folder].append(file)
 
+            # Add all parent folders to ensure they're created
+            if folder and self.config.migration.preserve_folder_structure:
+                parts = folder.split('/')
+                for i in range(len(parts)):
+                    parent_path = '/'.join(parts[:i+1])
+                    all_folders.add(parent_path)
+
         # Sort folders by depth (create parent folders first)
-        sorted_folders = sorted(files_by_folder.keys(), key=lambda f: f.count('/'))
+        sorted_folders = sorted(all_folders, key=lambda f: f.count('/'))
 
-        logger.info(f"Creating pages with folder structure: {len(sorted_folders)} folders")
+        logger.info(f"Creating folder structure: {len(sorted_folders)} folders")
 
-        # Create folder pages and file pages
-        for folder in tqdm(sorted_folders, desc="Processing folders"):
-            try:
-                # Determine parent for this folder
-                if folder == "":
-                    # Root level files
-                    folder_parent_id = self.config.notion.parent_page_id
-                else:
-                    # Check if we need to create a folder page
-                    if self.config.migration.preserve_folder_structure:
-                        # Get or create folder page
-                        if folder not in folder_page_map:
-                            # Determine parent of this folder
-                            parent_folder = '/'.join(folder.split('/')[:-1])
-                            if parent_folder == "":
-                                folder_parent_id = self.config.notion.parent_page_id
-                            else:
-                                folder_parent_id = folder_page_map.get(parent_folder, self.config.notion.parent_page_id)
-
-                            # Create folder page
-                            folder_name = folder.split('/')[-1]
-                            folder_page_id = self.notion.create_page(
-                                title=f"📁 {folder_name}",
-                                parent_id=folder_parent_id
-                            )
-                            folder_page_map[folder] = folder_page_id
-                            logger.info(f"Created folder page: {folder}")
-                            time.sleep(self.config.rate_limit.request_delay)
-
-                        folder_parent_id = folder_page_map[folder]
-                    else:
-                        folder_parent_id = self.config.notion.parent_page_id
-
-                # Create file pages in this folder
-                for file in files_by_folder[folder]:
+        # Create all folder pages first
+        if self.config.migration.preserve_folder_structure:
+            for folder in tqdm(sorted_folders, desc="Creating folders"):
+                if folder and folder not in folder_page_map:
                     try:
-                        # Create page under appropriate parent
-                        page_id = self.notion.create_page(
-                            title=file.name,
+                        # Determine parent of this folder
+                        parent_folder = '/'.join(folder.split('/')[:-1])
+                        if parent_folder == "":
+                            folder_parent_id = self.config.notion.parent_page_id
+                        else:
+                            folder_parent_id = folder_page_map.get(parent_folder, self.config.notion.parent_page_id)
+
+                        # Create folder page
+                        folder_name = folder.split('/')[-1]
+                        folder_page_id = self.notion.create_page(
+                            title=f"📁 {folder_name}",
                             parent_id=folder_parent_id
                         )
-
-                        page_id_map[file.name] = page_id
-
-                        # Save mapping
-                        self.state.save_page_mapping(file.path, page_id)
-                        self.state.mark_file_completed(file.path, page_id)
-
-                        # Rate limiting
+                        folder_page_map[folder] = folder_page_id
+                        logger.info(f"Created folder page: {folder}")
                         time.sleep(self.config.rate_limit.request_delay)
 
                     except Exception as e:
-                        logger.error(f"Failed to create page for {file.name}: {e}")
-                        self.state.mark_file_failed(file.path, str(e))
+                        logger.error(f"Failed to create folder page {folder}: {e}")
+
+        # Now create file pages
+        logger.info(f"Creating {len(sorted_files)} file pages")
+
+        for file in tqdm(sorted_files, desc="Creating pages"):
+            try:
+                # Determine parent for this file
+                folder = file.folder if file.folder != "/" else ""
+
+                if folder and self.config.migration.preserve_folder_structure:
+                    folder_parent_id = folder_page_map.get(folder, self.config.notion.parent_page_id)
+                else:
+                    folder_parent_id = self.config.notion.parent_page_id
+
+                # Create page under appropriate parent
+                page_id = self.notion.create_page(
+                    title=file.name,
+                    parent_id=folder_parent_id
+                )
+
+                page_id_map[file.name] = page_id
+
+                # Save mapping
+                self.state.save_page_mapping(file.path, page_id)
+                self.state.mark_file_completed(file.path, page_id)
+
+                # Rate limiting
+                time.sleep(self.config.rate_limit.request_delay)
 
             except Exception as e:
-                logger.error(f"Failed to process folder {folder}: {e}")
+                logger.error(f"Failed to create page for {file.name}: {e}")
+                self.state.mark_file_failed(file.path, str(e))
 
         logger.info(f"Created {len(folder_page_map)} folder pages and {len(page_id_map)} file pages")
         return page_id_map
