@@ -1,0 +1,23 @@
+# Core Dependencies for Obsidian to Notion Migration Tool
+
+# Notion API
+notion-client==2.2.1
+
+# Configuration
+python-dotenv==1.0.0
+pyyaml==6.0.1
+
+# Image Processing
+pillow==10.2.0
+
+# Markdown Parsing
+markdown-it-py==3.0.0
+
+# Progress & CLI
+tqdm==4.66.1
+
+# HTTP Requests
+requests==2.31.0
+
+# Frontmatter Parsing
+python-frontmatter==1.1.0

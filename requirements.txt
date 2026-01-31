@@ -1,0 +1,101 @@
+# Python Dependencies
+
+## Core Dependencies
+
+```txt
+# Notion API
+notion-client==2.2.1
+
+# Configuration
+python-dotenv==1.0.0
+pyyaml==6.0.1
+
+# Image Processing
+pillow==10.2.0
+
+# Markdown Parsing
+markdown-it-py==3.0.0
+
+# Progress & CLI
+tqdm==4.66.1
+click==8.1.7
+
+# HTTP Requests
+requests==2.31.0
+
+# Frontmatter Parsing
+python-frontmatter==1.1.0
+```
+
+## Optional Dependencies
+
+```txt
+# HEIC Image Support
+pillow-heif==0.15.0
+
+# Advanced Markdown
+pypandoc==1.12
+
+# HTML Parsing
+beautifulsoup4==4.12.3
+lxml==5.1.0
+```
+
+## Development Dependencies
+
+```txt
+# Testing
+pytest==8.0.0
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Code Quality
+black==24.1.1
+flake8==7.0.0
+mypy==1.8.0
+isort==5.13.2
+
+# Documentation
+sphinx==7.2.6
+```
+
+## Installation
+
+```bash
+# Install core dependencies
+pip install -r requirements.txt
+
+# Install optional dependencies
+pip install -r requirements-optional.txt
+
+# Install development dependencies
+pip install -r requirements-dev.txt
+
+# Or install all at once
+pip install -r requirements-all.txt
+```
+
+## Version Requirements
+
+- Python >= 3.9
+- pip >= 21.0
+
+## Platform-Specific Notes
+
+### macOS
+```bash
+# For HEIC support, may need to install libheif
+brew install libheif
+```
+
+### Linux
+```bash
+# For HEIC support
+sudo apt-get install libheif-dev
+```
+
+### Windows
+```bash
+# HEIC support may require additional setup
+# See: https://github.com/uploadcare/pillow-heif
+```

@@ -1,0 +1,227 @@
+# Configuration Example
+
+# ============================================
+# Obsidian to Notion Migration Configuration
+# ============================================
+
+# Notion Configuration
+notion:
+  # Get your integration token from: https://www.notion.so/my-integrations
+  # IMPORTANT: Store in environment variable, not here!
+  token: "${NOTION_TOKEN}"
+
+  # Parent page ID where notes will be migrated
+  # Get from page URL: https://notion.so/Page-Name-{PAGE_ID}?...
+  parent_page_id: "${NOTION_PARENT_PAGE_ID}"
+
+  # API version
+  api_version: "2025-09-03"
+
+# Obsidian Vault Configuration
+vault:
+  # Absolute path to your Obsidian vault
+  path: "/Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note"
+
+  # File patterns to include
+  include_patterns:
+    - "**/*.md"
+
+  # File patterns to exclude
+  exclude_patterns:
+    - ".obsidian/**"
+    - ".trash/**"
+    - "Templates/**"
+    - ".git/**"
+
+# Migration Behavior
+migration:
+  # Dry run mode (analyze without creating)
+  dry_run: false
+
+  # Resume failed migration
+  resume_on_failure: true
+
+  # Create backup before migration
+  create_backup: true
+  backup_path: "./backup"
+
+  # Preserve folder structure as nested pages
+  preserve_folder_structure: true
+
+  # Convert folder to database (alternative to nested pages)
+  folder_as_database: false
+
+# Rate Limiting
+rate_limit:
+  # Maximum concurrent API requests
+  max_concurrent_requests: 3
+
+  # Requests per second (Notion limit: 3)
+  requests_per_second: 3
+
+  # Retry attempts for failed requests
+  retry_attempts: 3
+
+  # Delay between retries (seconds)
+  retry_delay: 5
+
+  # Delay between requests (seconds)
+  request_delay: 0.3
+
+# Content Handling
+content:
+  # Preserve YAML frontmatter as properties
+  preserve_frontmatter: true
+
+  # Convert inline tags (#tag) to Notion tags
+  convert_tags: true
+
+  # Convert wikilinks [[note]] to Notion links
+  convert_wikilinks: true
+
+  # Wikilink conversion mode: "url" or "mention"
+  # - url: Convert to regular hyperlinks
+  # - mention: Convert to @page mentions
+  wikilink_mode: "url"
+
+  # Upload local images to Notion
+  upload_images: true
+
+  # Convert callouts (> [!note]) to Notion callouts
+  convert_callouts: true
+
+  # Convert math equations ($...$) to Notion equations
+  convert_math: true
+
+# Image Handling
+images:
+  # Maximum image size (MB) before compression
+  max_size_mb: 18
+
+  # Convert HEIC to JPEG
+  convert_heic: true
+
+  # JPEG compression quality (1-100)
+  quality: 85
+
+  # Supported formats
+  supported_formats:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".gif"
+    - ".webp"
+    - ".heic"
+    - ".svg"
+    - ".tiff"
+
+# Metadata Mapping
+# Map Obsidian frontmatter fields to Notion properties
+metadata_mapping:
+  tags: "Tags"
+  date: "Date"
+  author: "Author"
+  status: "Status"
+  category: "Category"
+
+# State Management
+state:
+  # SQLite database path for tracking migration state
+  database_path: "./migration_state.db"
+
+  # Enable checkpointing (save progress periodically)
+  enable_checkpointing: true
+
+  # Checkpoint interval (number of files)
+  checkpoint_interval: 10
+
+# Logging
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+
+  # Log file path
+  file: "./migration.log"
+
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # Enable console output
+  console: true
+
+  # Enable file output
+  file_output: true
+
+# Verification
+verification:
+  # Verify migration after completion
+  verify_after_migration: true
+
+  # Check link integrity
+  check_links: true
+
+  # Check image integrity
+  check_images: true
+
+  # Generate detailed report
+  generate_report: true
+
+# Reporting
+reporting:
+  # Report output path
+  report_path: "./migration_report.json"
+
+  # Generate HTML report
+  generate_html: true
+  html_path: "./migration_report.html"
+
+  # Include detailed error logs
+  include_errors: true
+
+  # Include performance metrics
+  include_metrics: true
+
+# Performance
+performance:
+  # Enable parallel processing
+  enable_parallel: true
+
+  # Maximum worker threads
+  max_workers: 3
+
+  # Batch size for block operations
+  batch_size: 100
+
+  # Enable caching
+  enable_cache: true
+
+  # Cache size (number of items)
+  cache_size: 1000
+
+# Advanced Options
+advanced:
+  # Skip files that already exist in Notion
+  skip_existing: false
+
+  # Update existing pages instead of creating new ones
+  update_existing: false
+
+  # Delete source files after successful migration
+  delete_source_after_migration: false
+
+  # Create index page with links to all migrated notes
+  create_index_page: true
+
+  # Index page title
+  index_page_title: "Migrated Notes Index"
+
+# Experimental Features
+experimental:
+  # Enable experimental features (use at your own risk)
+  enabled: false
+
+  # Use Notion's table blocks (when available)
+  use_table_blocks: false
+
+  # Enable bidirectional sync
+  enable_sync: false
