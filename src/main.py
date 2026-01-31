@@ -93,15 +93,14 @@ def initialize_modules(config: Config) -> MigrationOrchestrator:
 
     # Initialize Notion client
     notion_client = NotionClient(
-        token=config.notion.token,
-        api_version=config.notion.api_version
+        token=config.notion.token
     )
     logger.debug("Notion client initialized")
 
     # Initialize image uploader
     image_uploader = ImageUploader(
         notion_client=notion_client,
-        vault_path=config.vault.path,
+        vault_root=config.vault.path,
         max_size_mb=config.images.max_size_mb,
         quality=config.images.quality
     )

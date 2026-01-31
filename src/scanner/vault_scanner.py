@@ -97,6 +97,10 @@ class VaultScanner:
 
         files = []
         folders = set()
+        processed_count = 0
+
+        print(f"Scanning vault: {vault_path}")
+        print("This may take a while for large vaults or iCloud-synced folders...")
 
         # Traverse directory
         for root, dirs, filenames in os.walk(vault_path):
@@ -113,8 +117,15 @@ class VaultScanner:
                         metadata = self._extract_metadata(file_path, vault_path)
                         files.append(metadata)
                         folders.add(metadata.folder)
+                        processed_count += 1
+
+                        # Print progress every 10 files
+                        if processed_count % 10 == 0:
+                            print(f"  Processed {processed_count} files...")
                     except Exception as e:
                         print(f"Warning: Failed to process {file_path}: {e}")
+
+        print(f"Scan complete: Found {len(files)} markdown files in {len(folders)} folders")
 
         # Update statistics
         self.stats.total_files = len(files)
