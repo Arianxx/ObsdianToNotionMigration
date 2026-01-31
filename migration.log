@@ -1,0 +1,727 @@
+2026-02-01 02:34:29,107 - __main__ - INFO - Initializing modules...
+2026-02-01 02:34:29,112 - __main__ - CRITICAL - Migration failed with error: __init__() got an unexpected keyword argument 'api_version'
+Traceback (most recent call last):
+  File "/Users/arianx/Desktop/obsidian-to-notion-migration/src/main.py", line 211, in cmd_migrate
+    orchestrator = initialize_modules(config)
+  File "/Users/arianx/Desktop/obsidian-to-notion-migration/src/main.py", line 95, in initialize_modules
+    notion_client = NotionClient(
+TypeError: __init__() got an unexpected keyword argument 'api_version'
+2026-02-01 02:36:11,429 - __main__ - INFO - Initializing modules...
+2026-02-01 02:36:11,432 - __main__ - CRITICAL - Migration failed with error: __init__() got an unexpected keyword argument 'api_version'
+Traceback (most recent call last):
+  File "/Users/arianx/Desktop/obsidian-to-notion-migration/src/main.py", line 211, in cmd_migrate
+    orchestrator = initialize_modules(config)
+  File "/Users/arianx/Desktop/obsidian-to-notion-migration/src/main.py", line 95, in initialize_modules
+    notion_client = NotionClient(
+TypeError: __init__() got an unexpected keyword argument 'api_version'
+2026-02-01 02:36:40,092 - __main__ - INFO - Initializing modules...
+2026-02-01 02:36:40,162 - __main__ - CRITICAL - Migration failed with error: __init__() got an unexpected keyword argument 'vault_path'
+Traceback (most recent call last):
+  File "/Users/arianx/Desktop/obsidian-to-notion-migration/src/main.py", line 210, in cmd_migrate
+    orchestrator = initialize_modules(config)
+  File "/Users/arianx/Desktop/obsidian-to-notion-migration/src/main.py", line 101, in initialize_modules
+    image_uploader = ImageUploader(
+TypeError: __init__() got an unexpected keyword argument 'vault_path'
+2026-02-01 02:37:02,231 - __main__ - INFO - Initializing modules...
+2026-02-01 02:37:02,282 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:37:02,282 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:37:02,282 - __main__ - INFO - STARTING MIGRATION
+2026-02-01 02:37:02,282 - __main__ - INFO - ======================================================================
+2026-02-01 02:37:02,282 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:37:02,282 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 02:37:02,282 - __main__ - INFO - Dry Run: True
+2026-02-01 02:37:02,283 - src.orchestrator.orchestrator - INFO - Starting migration #1
+2026-02-01 02:37:02,283 - src.orchestrator.orchestrator - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:37:02,283 - src.orchestrator.orchestrator - INFO - Dry run: True
+2026-02-01 02:37:02,283 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:37:02,283 - src.orchestrator.orchestrator - INFO - Phase 1: Scanning Vault
+2026-02-01 02:37:02,283 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:37:14,512 - __main__ - INFO - Initializing modules...
+2026-02-01 02:37:14,563 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:37:14,563 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:37:14,563 - __main__ - INFO - STARTING MIGRATION
+2026-02-01 02:37:14,563 - __main__ - INFO - ======================================================================
+2026-02-01 02:37:14,563 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:37:14,563 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 02:37:14,563 - __main__ - INFO - Dry Run: True
+2026-02-01 02:37:14,564 - src.orchestrator.orchestrator - INFO - Starting migration #2
+2026-02-01 02:37:14,564 - src.orchestrator.orchestrator - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:37:14,564 - src.orchestrator.orchestrator - INFO - Dry run: True
+2026-02-01 02:37:14,564 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:37:14,564 - src.orchestrator.orchestrator - INFO - Phase 1: Scanning Vault
+2026-02-01 02:37:14,564 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:39:38,081 - __main__ - INFO - Initializing modules...
+2026-02-01 02:39:38,152 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:39:38,152 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:39:38,152 - __main__ - INFO - STARTING MIGRATION
+2026-02-01 02:39:38,152 - __main__ - INFO - ======================================================================
+2026-02-01 02:39:38,152 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:39:38,152 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 02:39:38,152 - __main__ - INFO - Dry Run: True
+2026-02-01 02:39:38,153 - src.orchestrator.orchestrator - INFO - Starting migration #3
+2026-02-01 02:39:38,153 - src.orchestrator.orchestrator - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:39:38,154 - src.orchestrator.orchestrator - INFO - Dry run: True
+2026-02-01 02:39:38,154 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:39:38,154 - src.orchestrator.orchestrator - INFO - Phase 1: Scanning Vault
+2026-02-01 02:39:38,154 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:40:10,765 - src.orchestrator.orchestrator - INFO - Found 161 markdown files
+2026-02-01 02:40:10,765 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:40:10,765 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 02:40:10,765 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:40:11,021 - src.orchestrator.orchestrator - INFO - Parsed 161 files
+2026-02-01 02:40:11,022 - src.orchestrator.orchestrator - INFO - 
+Dry run mode - stopping here
+2026-02-01 02:40:11,022 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 02:40:11,023 - __main__ - INFO - 
+Report saved to: migration_report.json
+2026-02-01 02:40:11,023 - __main__ - INFO - 
+Migration completed successfully!
+2026-02-01 02:41:31,640 - __main__ - INFO - Initializing modules...
+2026-02-01 02:41:31,703 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:41:31,703 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:41:31,703 - __main__ - INFO - STARTING MIGRATION
+2026-02-01 02:41:31,703 - __main__ - INFO - ======================================================================
+2026-02-01 02:41:31,703 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:41:31,703 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 02:41:31,703 - __main__ - INFO - Dry Run: True
+2026-02-01 02:41:31,704 - src.orchestrator.orchestrator - INFO - Starting migration #4
+2026-02-01 02:41:31,704 - src.orchestrator.orchestrator - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:41:31,704 - src.orchestrator.orchestrator - INFO - Dry run: True
+2026-02-01 02:41:31,704 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:41:31,704 - src.orchestrator.orchestrator - INFO - Phase 1: Scanning Vault
+2026-02-01 02:41:31,704 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:41:31,809 - src.orchestrator.orchestrator - INFO - Found 161 markdown files
+2026-02-01 02:41:31,809 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:41:31,809 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 02:41:31,809 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:41:31,964 - src.orchestrator.orchestrator - INFO - Parsed 161 files
+2026-02-01 02:41:31,964 - src.orchestrator.orchestrator - INFO - 
+Dry run mode - stopping here
+2026-02-01 02:41:31,965 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 02:41:31,965 - __main__ - INFO - 
+Report saved to: migration_report.json
+2026-02-01 02:41:31,965 - __main__ - INFO - 
+Migration completed successfully!
+2026-02-01 02:42:27,782 - __main__ - INFO - Initializing modules...
+2026-02-01 02:42:27,837 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:42:27,837 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:42:27,837 - __main__ - INFO - STARTING MIGRATION
+2026-02-01 02:42:27,837 - __main__ - INFO - ======================================================================
+2026-02-01 02:42:27,837 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:42:27,837 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 02:42:27,837 - __main__ - INFO - Dry Run: False
+2026-02-01 02:42:27,837 - src.orchestrator.orchestrator - INFO - Starting migration #5
+2026-02-01 02:42:27,837 - src.orchestrator.orchestrator - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:42:27,837 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 02:42:27,837 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:42:27,837 - src.orchestrator.orchestrator - INFO - Phase 1: Scanning Vault
+2026-02-01 02:42:27,837 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:42:27,939 - src.orchestrator.orchestrator - INFO - Found 161 markdown files
+2026-02-01 02:42:27,939 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:42:27,939 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 02:42:27,939 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:42:28,083 - src.orchestrator.orchestrator - INFO - Parsed 161 files
+2026-02-01 02:42:28,083 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:42:28,083 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 02:42:28,083 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:44:35,929 - __main__ - INFO - Initializing modules...
+2026-02-01 02:44:35,988 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:44:35,988 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:44:35,988 - __main__ - INFO - STARTING MIGRATION
+2026-02-01 02:44:35,988 - __main__ - INFO - ======================================================================
+2026-02-01 02:44:35,988 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:44:35,988 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 02:44:35,988 - __main__ - INFO - Dry Run: False
+2026-02-01 02:44:35,989 - src.orchestrator.orchestrator - INFO - Starting migration #6
+2026-02-01 02:44:35,989 - src.orchestrator.orchestrator - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 02:44:35,989 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 02:44:35,989 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:44:35,989 - src.orchestrator.orchestrator - INFO - Phase 1: Scanning Vault
+2026-02-01 02:44:35,989 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:44:36,087 - src.orchestrator.orchestrator - INFO - Found 161 markdown files
+2026-02-01 02:44:36,087 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:44:36,087 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 02:44:36,087 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:44:36,245 - src.orchestrator.orchestrator - INFO - Parsed 161 files
+2026-02-01 02:44:36,245 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:44:36,245 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 02:44:36,245 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:50:22,595 - __main__ - INFO - Initializing modules...
+2026-02-01 02:50:22,661 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:50:22,661 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:50:22,661 - __main__ - INFO - RESUMING MIGRATION
+2026-02-01 02:50:22,661 - __main__ - INFO - ======================================================================
+2026-02-01 02:50:22,661 - src.orchestrator.orchestrator - INFO - Resuming migration #6
+2026-02-01 02:50:22,663 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 02:50:22,663 - __main__ - INFO - 
+Report saved to: migration_report.json
+2026-02-01 02:52:23,273 - src.orchestrator.orchestrator - INFO - Uploaded 162 images
+2026-02-01 02:52:23,275 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 02:52:23,275 - src.orchestrator.orchestrator - INFO - Phase 4: Creating Pages
+2026-02-01 02:52:23,275 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 02:52:24,165 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:24,799 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:25,427 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:26,862 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:27,517 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:28,176 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:29,295 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:30,134 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:30,775 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:32,224 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:32,894 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:33,561 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:34,235 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:34,913 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:35,580 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:36,289 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:37,099 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:37,818 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:38,542 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:39,232 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:41,222 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:42,217 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:42,912 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:43,660 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:44,373 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:45,996 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:49,747 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:50,430 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:51,132 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:51,798 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:52,480 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:54,523 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:55,187 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:55,882 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:56,722 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:57,457 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:52:58,147 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:04,634 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:05,373 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:06,071 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:08,436 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:09,149 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:09,857 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:10,543 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:11,590 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:12,249 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:14,207 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:14,912 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:15,739 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:16,446 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:17,129 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:17,861 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:18,501 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:19,467 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:20,137 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:20,830 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:24,997 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:25,904 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:26,896 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:27,561 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:28,191 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:29,024 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:29,699 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:30,362 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:32,449 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:33,694 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:34,356 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:35,074 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:35,752 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:36,929 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:37,578 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:38,279 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:40,639 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:41,332 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:43,087 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:43,957 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:44,616 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:53:45,552 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 02:58:42,947 - __main__ - INFO - Initializing modules...
+2026-02-01 02:58:43,025 - __main__ - INFO - All modules initialized successfully
+2026-02-01 02:58:45,616 - __main__ - INFO - 
+======================================================================
+2026-02-01 02:58:45,616 - __main__ - INFO - ROLLING BACK MIGRATION #6
+2026-02-01 02:58:45,617 - __main__ - INFO - ======================================================================
+2026-02-01 02:58:45,617 - src.orchestrator.orchestrator - WARNING - Rolling back migration #6
+2026-02-01 02:58:45,619 - src.orchestrator.orchestrator - INFO - Found 78 pages to delete
+2026-02-01 02:58:49,890 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8105-830e-c3a1fcccd0ad "HTTP/1.1 200 OK"
+2026-02-01 02:58:49,892 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8105-830e-c3a1fcccd0ad
+2026-02-01 02:58:50,752 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81a6-9598-e1eb29d9e68c "HTTP/1.1 200 OK"
+2026-02-01 02:58:50,753 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81a6-9598-e1eb29d9e68c
+2026-02-01 02:58:51,416 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81b1-9c56-faf92a92631d "HTTP/1.1 200 OK"
+2026-02-01 02:58:51,417 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81b1-9c56-faf92a92631d
+2026-02-01 02:58:51,787 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-818c-8452-de45db2eafbc "HTTP/1.1 200 OK"
+2026-02-01 02:58:51,787 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-818c-8452-de45db2eafbc
+2026-02-01 02:58:52,587 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-817f-b82e-fae9fadc8d7a "HTTP/1.1 200 OK"
+2026-02-01 02:58:52,589 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-817f-b82e-fae9fadc8d7a
+2026-02-01 02:58:53,601 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8112-b026-c682dd39d451 "HTTP/1.1 200 OK"
+2026-02-01 02:58:53,602 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8112-b026-c682dd39d451
+2026-02-01 02:58:54,526 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8149-b750-cd703344d0cb "HTTP/1.1 200 OK"
+2026-02-01 02:58:54,527 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8149-b750-cd703344d0cb
+2026-02-01 02:58:55,442 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-811e-b9ec-f23487c31062 "HTTP/1.1 200 OK"
+2026-02-01 02:58:55,443 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-811e-b9ec-f23487c31062
+2026-02-01 02:58:56,493 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8124-810f-d7afcae2ff11 "HTTP/1.1 200 OK"
+2026-02-01 02:58:56,495 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8124-810f-d7afcae2ff11
+2026-02-01 02:58:57,414 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81a8-8cc5-cd7bd7cb3b91 "HTTP/1.1 200 OK"
+2026-02-01 02:58:57,415 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81a8-8cc5-cd7bd7cb3b91
+2026-02-01 02:58:58,441 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8190-9dca-d74b82fbc791 "HTTP/1.1 200 OK"
+2026-02-01 02:58:58,441 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8190-9dca-d74b82fbc791
+2026-02-01 02:58:59,166 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81cd-ad6e-f168171e0717 "HTTP/1.1 200 OK"
+2026-02-01 02:58:59,168 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81cd-ad6e-f168171e0717
+2026-02-01 02:59:00,407 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8154-adf0-d862264a6892 "HTTP/1.1 200 OK"
+2026-02-01 02:59:00,409 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8154-adf0-d862264a6892
+2026-02-01 02:59:01,372 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81c4-9b25-e1bb84563f80 "HTTP/1.1 200 OK"
+2026-02-01 02:59:01,373 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81c4-9b25-e1bb84563f80
+2026-02-01 02:59:02,641 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81cf-8604-f9eaeef3f68a "HTTP/1.1 200 OK"
+2026-02-01 02:59:02,646 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81cf-8604-f9eaeef3f68a
+2026-02-01 02:59:06,068 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8103-a998-ffcac4c2cd23 "HTTP/1.1 200 OK"
+2026-02-01 02:59:06,070 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8103-a998-ffcac4c2cd23
+2026-02-01 02:59:07,027 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-818e-8e65-c002d05250fc "HTTP/1.1 200 OK"
+2026-02-01 02:59:07,029 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-818e-8e65-c002d05250fc
+2026-02-01 02:59:07,991 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8150-bd23-ec6dc5f183a3 "HTTP/1.1 200 OK"
+2026-02-01 02:59:07,993 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8150-bd23-ec6dc5f183a3
+2026-02-01 02:59:09,337 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81fd-98a0-ca875cb0c7c9 "HTTP/1.1 200 OK"
+2026-02-01 02:59:09,338 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81fd-98a0-ca875cb0c7c9
+2026-02-01 02:59:10,397 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8191-8f2a-cbe86fa5cf81 "HTTP/1.1 200 OK"
+2026-02-01 02:59:10,399 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8191-8f2a-cbe86fa5cf81
+2026-02-01 02:59:11,507 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-818f-a86d-d69d92c0dc62 "HTTP/1.1 200 OK"
+2026-02-01 02:59:11,509 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-818f-a86d-d69d92c0dc62
+2026-02-01 02:59:12,449 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8155-8083-ee4b8887c720 "HTTP/1.1 200 OK"
+2026-02-01 02:59:12,451 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8155-8083-ee4b8887c720
+2026-02-01 02:59:13,071 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8114-a487-cb72056b6f96 "HTTP/1.1 200 OK"
+2026-02-01 02:59:13,072 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8114-a487-cb72056b6f96
+2026-02-01 02:59:14,302 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8194-8218-d784a4ae92a2 "HTTP/1.1 200 OK"
+2026-02-01 02:59:14,304 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8194-8218-d784a4ae92a2
+2026-02-01 02:59:15,171 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8121-a54d-d1dbfdaa8b71 "HTTP/1.1 200 OK"
+2026-02-01 02:59:15,172 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8121-a54d-d1dbfdaa8b71
+2026-02-01 02:59:16,165 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81ca-ab07-f06f8a79f6a3 "HTTP/1.1 200 OK"
+2026-02-01 02:59:16,166 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81ca-ab07-f06f8a79f6a3
+2026-02-01 02:59:16,814 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81bf-907c-dfe26caebf8a "HTTP/1.1 200 OK"
+2026-02-01 02:59:16,815 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81bf-907c-dfe26caebf8a
+2026-02-01 02:59:17,852 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81a3-9742-c40e1c1674cf "HTTP/1.1 200 OK"
+2026-02-01 02:59:17,854 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81a3-9742-c40e1c1674cf
+2026-02-01 02:59:18,675 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81aa-9997-ed50f7ae7749 "HTTP/1.1 200 OK"
+2026-02-01 02:59:18,680 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81aa-9997-ed50f7ae7749
+2026-02-01 02:59:19,515 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8189-bec3-d132fc0c1061 "HTTP/1.1 200 OK"
+2026-02-01 02:59:19,516 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8189-bec3-d132fc0c1061
+2026-02-01 02:59:20,248 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-814f-8967-d9a26a19ba4e "HTTP/1.1 200 OK"
+2026-02-01 02:59:20,250 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-814f-8967-d9a26a19ba4e
+2026-02-01 02:59:21,029 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8116-8ff9-d8e0f859cbfa "HTTP/1.1 200 OK"
+2026-02-01 02:59:21,031 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8116-8ff9-d8e0f859cbfa
+2026-02-01 02:59:21,894 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-816c-8964-d783284c01b0 "HTTP/1.1 200 OK"
+2026-02-01 02:59:21,895 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-816c-8964-d783284c01b0
+2026-02-01 02:59:22,578 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8169-8366-e2799581d7cc "HTTP/1.1 200 OK"
+2026-02-01 02:59:22,579 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8169-8366-e2799581d7cc
+2026-02-01 02:59:23,461 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-817f-94cf-ca0574dbc6fc "HTTP/1.1 200 OK"
+2026-02-01 02:59:23,462 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-817f-94cf-ca0574dbc6fc
+2026-02-01 02:59:24,440 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81e8-a8ff-d8f2dc221721 "HTTP/1.1 200 OK"
+2026-02-01 02:59:24,441 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81e8-a8ff-d8f2dc221721
+2026-02-01 02:59:25,288 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81e8-a68f-d2bd4ddb38d4 "HTTP/1.1 200 OK"
+2026-02-01 02:59:25,290 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81e8-a68f-d2bd4ddb38d4
+2026-02-01 02:59:26,543 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8122-9c4b-f9a5d54ee2ef "HTTP/1.1 200 OK"
+2026-02-01 02:59:26,544 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8122-9c4b-f9a5d54ee2ef
+2026-02-01 02:59:42,669 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8199-8e0c-c15bbd7e22b7 "HTTP/1.1 200 OK"
+2026-02-01 02:59:42,670 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8199-8e0c-c15bbd7e22b7
+2026-02-01 02:59:43,818 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8136-8e42-fbcd73901f56 "HTTP/1.1 200 OK"
+2026-02-01 02:59:43,819 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8136-8e42-fbcd73901f56
+2026-02-01 02:59:45,332 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81b8-bd96-d551d5588615 "HTTP/1.1 200 OK"
+2026-02-01 02:59:45,333 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81b8-bd96-d551d5588615
+2026-02-01 02:59:49,732 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81bf-807d-eeb419da72cd "HTTP/1.1 200 OK"
+2026-02-01 02:59:49,735 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81bf-807d-eeb419da72cd
+2026-02-01 02:59:51,123 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8162-bcb4-e3b31b8479d4 "HTTP/1.1 200 OK"
+2026-02-01 02:59:51,125 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8162-bcb4-e3b31b8479d4
+2026-02-01 02:59:52,461 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8167-a9e3-e290a28f328f "HTTP/1.1 200 OK"
+2026-02-01 02:59:52,462 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8167-a9e3-e290a28f328f
+2026-02-01 02:59:53,458 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81c2-8324-e85538f67753 "HTTP/1.1 200 OK"
+2026-02-01 02:59:53,459 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81c2-8324-e85538f67753
+2026-02-01 02:59:54,139 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8119-a907-eab1c129fc38 "HTTP/1.1 200 OK"
+2026-02-01 02:59:54,140 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8119-a907-eab1c129fc38
+2026-02-01 02:59:54,766 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81a8-a8b5-dacd17f06f29 "HTTP/1.1 200 OK"
+2026-02-01 02:59:54,767 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81a8-a8b5-dacd17f06f29
+2026-02-01 02:59:55,248 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8111-ad4b-c243d588959d "HTTP/1.1 200 OK"
+2026-02-01 02:59:55,249 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8111-ad4b-c243d588959d
+2026-02-01 02:59:56,477 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81f3-b200-e1ed2d3d0390 "HTTP/1.1 200 OK"
+2026-02-01 02:59:56,479 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81f3-b200-e1ed2d3d0390
+2026-02-01 02:59:58,950 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8181-99d0-cb80a2faaa04 "HTTP/1.1 200 OK"
+2026-02-01 02:59:58,951 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8181-99d0-cb80a2faaa04
+2026-02-01 03:00:00,544 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8101-9d6a-e02c9a2cb865 "HTTP/1.1 200 OK"
+2026-02-01 03:00:00,545 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8101-9d6a-e02c9a2cb865
+2026-02-01 03:00:01,520 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81bd-9d7f-ca409e4d4127 "HTTP/1.1 200 OK"
+2026-02-01 03:00:01,522 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81bd-9d7f-ca409e4d4127
+2026-02-01 03:00:02,465 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8159-8523-c5b9cb3a47b2 "HTTP/1.1 200 OK"
+2026-02-01 03:00:02,467 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8159-8523-c5b9cb3a47b2
+2026-02-01 03:00:05,513 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8117-82b7-e5b6081fba74 "HTTP/1.1 200 OK"
+2026-02-01 03:00:05,514 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8117-82b7-e5b6081fba74
+2026-02-01 03:00:11,545 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8171-876e-d020bffce6af "HTTP/1.1 200 OK"
+2026-02-01 03:00:11,547 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8171-876e-d020bffce6af
+2026-02-01 03:00:15,539 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81e3-88e4-cc9548c21b32 "HTTP/1.1 200 OK"
+2026-02-01 03:00:15,540 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81e3-88e4-cc9548c21b32
+2026-02-01 03:00:16,528 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-814a-83a0-cb0c282e9ac2 "HTTP/1.1 200 OK"
+2026-02-01 03:00:16,529 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-814a-83a0-cb0c282e9ac2
+2026-02-01 03:00:17,454 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81c0-87f2-f5b48d67b482 "HTTP/1.1 200 OK"
+2026-02-01 03:00:17,455 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81c0-87f2-f5b48d67b482
+2026-02-01 03:00:18,574 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81de-bf66-e54d9ef62997 "HTTP/1.1 200 OK"
+2026-02-01 03:00:18,575 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81de-bf66-e54d9ef62997
+2026-02-01 03:00:19,739 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8174-b7f5-e64e3253f2e4 "HTTP/1.1 200 OK"
+2026-02-01 03:00:19,741 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8174-b7f5-e64e3253f2e4
+2026-02-01 03:00:21,098 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-812f-8c8f-fef84e2214b1 "HTTP/1.1 200 OK"
+2026-02-01 03:00:21,099 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-812f-8c8f-fef84e2214b1
+2026-02-01 03:00:21,944 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8178-b269-f8f2e06abc40 "HTTP/1.1 200 OK"
+2026-02-01 03:00:21,945 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8178-b269-f8f2e06abc40
+2026-02-01 03:00:23,708 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8105-829a-e158e0517caf "HTTP/1.1 200 OK"
+2026-02-01 03:00:23,709 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8105-829a-e158e0517caf
+2026-02-01 03:00:24,777 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8194-83f3-cbb5e389022f "HTTP/1.1 200 OK"
+2026-02-01 03:00:24,780 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8194-83f3-cbb5e389022f
+2026-02-01 03:00:26,093 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81b7-86f2-e16d92c5ef82 "HTTP/1.1 200 OK"
+2026-02-01 03:00:26,095 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81b7-86f2-e16d92c5ef82
+2026-02-01 03:00:29,363 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8174-ad2b-c802ce7f39ce "HTTP/1.1 200 OK"
+2026-02-01 03:00:29,364 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8174-ad2b-c802ce7f39ce
+2026-02-01 03:00:30,286 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-817c-95e6-e6f088583657 "HTTP/1.1 200 OK"
+2026-02-01 03:00:30,287 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-817c-95e6-e6f088583657
+2026-02-01 03:00:31,600 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8159-95ba-c632701aafe8 "HTTP/1.1 200 OK"
+2026-02-01 03:00:31,601 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8159-95ba-c632701aafe8
+2026-02-01 03:00:32,694 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8120-acde-db82d2b381ee "HTTP/1.1 200 OK"
+2026-02-01 03:00:32,695 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8120-acde-db82d2b381ee
+2026-02-01 03:00:34,552 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81e3-9175-db9616991676 "HTTP/1.1 200 OK"
+2026-02-01 03:00:34,554 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81e3-9175-db9616991676
+2026-02-01 03:00:36,287 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8162-9a90-d37294c68d31 "HTTP/1.1 200 OK"
+2026-02-01 03:00:36,289 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8162-9a90-d37294c68d31
+2026-02-01 03:00:37,250 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8128-8e9d-e34c9d3e5b83 "HTTP/1.1 200 OK"
+2026-02-01 03:00:37,252 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8128-8e9d-e34c9d3e5b83
+2026-02-01 03:00:44,816 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81e1-a2da-c5004a1ed6ad "HTTP/1.1 200 OK"
+2026-02-01 03:00:44,818 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81e1-a2da-c5004a1ed6ad
+2026-02-01 03:00:46,158 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-810d-a8cc-f3d7e489ab39 "HTTP/1.1 200 OK"
+2026-02-01 03:00:46,160 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-810d-a8cc-f3d7e489ab39
+2026-02-01 03:00:47,163 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8127-864f-f634c9adf1f6 "HTTP/1.1 200 OK"
+2026-02-01 03:00:47,164 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8127-864f-f634c9adf1f6
+2026-02-01 03:00:48,102 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-8147-88bd-e0f3d802d40d "HTTP/1.1 200 OK"
+2026-02-01 03:00:48,102 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-8147-88bd-e0f3d802d40d
+2026-02-01 03:00:49,024 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-816a-89d6-ef8d7b78e63a "HTTP/1.1 200 OK"
+2026-02-01 03:00:49,025 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-816a-89d6-ef8d7b78e63a
+2026-02-01 03:00:50,452 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81f4-bb4b-fc268ce17500 "HTTP/1.1 200 OK"
+2026-02-01 03:00:50,453 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81f4-bb4b-fc268ce17500
+2026-02-01 03:00:50,453 - src.orchestrator.orchestrator - INFO - Rollback complete: 78 deleted, 0 failed
+2026-02-01 03:00:50,463 - src.orchestrator.orchestrator - INFO - Image uploads preserved for reuse
+2026-02-01 03:00:50,464 - __main__ - INFO - 
+Rollback of migration #6 completed successfully
+2026-02-01 03:06:52,559 - __main__ - INFO - Initializing modules...
+2026-02-01 03:06:52,619 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:06:52,619 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:06:52,619 - __main__ - INFO - STARTING TEST MIGRATION
+2026-02-01 03:06:52,619 - __main__ - INFO - ======================================================================
+2026-02-01 03:06:52,619 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 03:06:52,619 - __main__ - INFO - Test Path: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Life
+2026-02-01 03:06:52,619 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 03:06:52,619 - __main__ - INFO - Dry Run: False
+2026-02-01 03:06:55,260 - __main__ - INFO - Testing with 1 files from folder: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Life
+2026-02-01 03:06:55,262 - src.orchestrator.orchestrator - INFO - Starting test migration #7
+2026-02-01 03:06:55,262 - src.orchestrator.orchestrator - INFO - Testing with 1 files
+2026-02-01 03:06:55,263 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 03:06:55,265 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:06:55,265 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 03:06:55,265 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:06:55,298 - src.orchestrator.orchestrator - INFO - Parsed 1 files
+2026-02-01 03:06:55,298 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:06:55,298 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 03:06:55,298 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:06:55,304 - src.orchestrator.orchestrator - INFO - Uploaded 0 images
+2026-02-01 03:06:55,304 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:06:55,304 - src.orchestrator.orchestrator - INFO - Phase 4: Creating Pages
+2026-02-01 03:06:55,304 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:06:55,304 - src.orchestrator.orchestrator - INFO - Parsed content not available in state, skipping topological sort
+2026-02-01 03:06:55,304 - src.orchestrator.orchestrator - INFO - Creating pages with folder structure: 1 folders
+2026-02-01 03:06:56,713 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:06:56,714 - src.orchestrator.orchestrator - INFO - Created folder page: Areas/Life
+2026-02-01 03:06:57,571 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:06:57,880 - src.orchestrator.orchestrator - INFO - Created 1 folder pages and 1 file pages
+2026-02-01 03:06:57,880 - src.orchestrator.orchestrator - INFO - Created 1 pages
+2026-02-01 03:06:57,880 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:06:57,880 - src.orchestrator.orchestrator - INFO - Phase 5: Populating Content
+2026-02-01 03:06:57,880 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:07:08,263 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-81fa-ac99-e1a3c5ea0f73/children "HTTP/1.1 200 OK"
+2026-02-01 03:07:08,573 - src.orchestrator.orchestrator - INFO - Populated content
+2026-02-01 03:07:08,573 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:07:08,573 - src.orchestrator.orchestrator - INFO - Phase 6: Verifying
+2026-02-01 03:07:08,573 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:07:08,809 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-81fa-ac99-e1a3c5ea0f73 "HTTP/1.1 200 OK"
+2026-02-01 03:07:08,810 - src.orchestrator.orchestrator - INFO - Verification complete
+2026-02-01 03:07:08,812 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:07:08,812 - src.orchestrator.orchestrator - INFO - Test Migration Completed Successfully!
+2026-02-01 03:07:08,812 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:07:08,816 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 03:07:08,816 - __main__ - INFO - 
+Report saved to: test_migration_report.json
+2026-02-01 03:07:08,816 - __main__ - INFO - 
+Test migration completed successfully!
+2026-02-01 03:08:19,714 - __main__ - INFO - Initializing modules...
+2026-02-01 03:08:19,774 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:08:21,241 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:08:21,241 - __main__ - INFO - ROLLING BACK MIGRATION #7
+2026-02-01 03:08:21,241 - __main__ - INFO - ======================================================================
+2026-02-01 03:08:21,241 - src.orchestrator.orchestrator - WARNING - Rolling back migration #7
+2026-02-01 03:08:21,243 - src.orchestrator.orchestrator - INFO - Found 1 pages to delete
+2026-02-01 03:08:22,211 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81fa-ac99-e1a3c5ea0f73 "HTTP/1.1 200 OK"
+2026-02-01 03:08:22,212 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81fa-ac99-e1a3c5ea0f73
+2026-02-01 03:08:22,213 - src.orchestrator.orchestrator - INFO - Rollback complete: 1 deleted, 0 failed
+2026-02-01 03:08:22,216 - src.orchestrator.orchestrator - INFO - Image uploads preserved for reuse
+2026-02-01 03:08:22,218 - __main__ - INFO - 
+Rollback of migration #7 completed successfully
+2026-02-01 03:10:36,897 - __main__ - INFO - Initializing modules...
+2026-02-01 03:10:36,971 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:10:36,971 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:10:36,971 - __main__ - INFO - STARTING TEST MIGRATION
+2026-02-01 03:10:36,971 - __main__ - INFO - ======================================================================
+2026-02-01 03:10:36,971 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 03:10:36,971 - __main__ - INFO - Test Path: Areas/Life
+2026-02-01 03:10:36,971 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 03:10:36,972 - __main__ - INFO - Dry Run: True
+2026-02-01 03:10:36,972 - __main__ - INFO - Testing with 1 files from folder: Areas/Life
+2026-02-01 03:10:36,973 - src.orchestrator.orchestrator - INFO - Starting test migration #8
+2026-02-01 03:10:36,973 - src.orchestrator.orchestrator - INFO - Testing with 1 files
+2026-02-01 03:10:36,973 - src.orchestrator.orchestrator - INFO - Dry run: True
+2026-02-01 03:10:36,975 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:36,975 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 03:10:36,975 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:37,002 - src.orchestrator.orchestrator - INFO - Parsed 1 files
+2026-02-01 03:10:37,002 - src.orchestrator.orchestrator - INFO - 
+Dry run mode - stopping here
+2026-02-01 03:10:37,003 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 03:10:37,004 - __main__ - INFO - 
+Report saved to: test_migration_report.json
+2026-02-01 03:10:37,004 - __main__ - INFO - 
+Test migration completed successfully!
+2026-02-01 03:10:41,477 - __main__ - INFO - Initializing modules...
+2026-02-01 03:10:41,513 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:10:41,513 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:10:41,514 - __main__ - INFO - STARTING TEST MIGRATION
+2026-02-01 03:10:41,514 - __main__ - INFO - ======================================================================
+2026-02-01 03:10:41,514 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 03:10:41,514 - __main__ - INFO - Test Path: Areas/Life/Todo.md
+2026-02-01 03:10:41,514 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 03:10:41,514 - __main__ - INFO - Dry Run: False
+2026-02-01 03:10:41,514 - __main__ - INFO - Testing with 1 file: Todo.md
+2026-02-01 03:10:41,515 - src.orchestrator.orchestrator - INFO - Starting test migration #9
+2026-02-01 03:10:41,515 - src.orchestrator.orchestrator - INFO - Testing with 1 files
+2026-02-01 03:10:41,515 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 03:10:41,516 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:41,516 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 03:10:41,516 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:41,531 - src.orchestrator.orchestrator - INFO - Parsed 1 files
+2026-02-01 03:10:41,531 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:41,531 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 03:10:41,531 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:41,535 - src.orchestrator.orchestrator - INFO - Uploaded 0 images
+2026-02-01 03:10:41,535 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:41,535 - src.orchestrator.orchestrator - INFO - Phase 4: Creating Pages
+2026-02-01 03:10:41,535 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:41,536 - src.orchestrator.orchestrator - INFO - Parsed content not available in state, skipping topological sort
+2026-02-01 03:10:41,536 - src.orchestrator.orchestrator - INFO - Creating folder structure: 2 folders
+2026-02-01 03:10:42,334 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:10:42,335 - src.orchestrator.orchestrator - INFO - Created folder page: Areas
+2026-02-01 03:10:42,986 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:10:42,987 - src.orchestrator.orchestrator - INFO - Created folder page: Areas/Life
+2026-02-01 03:10:43,293 - src.orchestrator.orchestrator - INFO - Creating 1 file pages
+2026-02-01 03:10:43,650 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:10:43,959 - src.orchestrator.orchestrator - INFO - Created 2 folder pages and 1 file pages
+2026-02-01 03:10:43,959 - src.orchestrator.orchestrator - INFO - Created 1 pages
+2026-02-01 03:10:43,959 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:43,959 - src.orchestrator.orchestrator - INFO - Phase 5: Populating Content
+2026-02-01 03:10:43,959 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:44,890 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-81fd-8bac-cecfc4e7ee44/children "HTTP/1.1 200 OK"
+2026-02-01 03:10:45,196 - src.orchestrator.orchestrator - INFO - Populated content
+2026-02-01 03:10:45,196 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:45,196 - src.orchestrator.orchestrator - INFO - Phase 6: Verifying
+2026-02-01 03:10:45,196 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:45,535 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-81fd-8bac-cecfc4e7ee44 "HTTP/1.1 200 OK"
+2026-02-01 03:10:45,536 - src.orchestrator.orchestrator - INFO - Verification complete
+2026-02-01 03:10:45,537 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:10:45,537 - src.orchestrator.orchestrator - INFO - Test Migration Completed Successfully!
+2026-02-01 03:10:45,537 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:10:45,539 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 03:10:45,540 - __main__ - INFO - 
+Report saved to: test_migration_report.json
+2026-02-01 03:10:45,540 - __main__ - INFO - 
+Test migration completed successfully!
+2026-02-01 03:11:17,597 - __main__ - INFO - Initializing modules...
+2026-02-01 03:11:17,664 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:11:17,664 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:11:17,664 - __main__ - INFO - STARTING TEST MIGRATION
+2026-02-01 03:11:17,664 - __main__ - INFO - ======================================================================
+2026-02-01 03:11:17,664 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 03:11:17,664 - __main__ - INFO - Test Path: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Life
+2026-02-01 03:11:17,664 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 03:11:17,664 - __main__ - INFO - Dry Run: False
+2026-02-01 03:11:17,665 - __main__ - INFO - Testing with 1 files from folder: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Life
+2026-02-01 03:11:17,665 - src.orchestrator.orchestrator - INFO - Starting test migration #10
+2026-02-01 03:11:17,666 - src.orchestrator.orchestrator - INFO - Testing with 1 files
+2026-02-01 03:11:17,666 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 03:11:17,667 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:11:17,667 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 03:11:17,667 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:11:17,695 - src.orchestrator.orchestrator - INFO - Parsed 1 files
+2026-02-01 03:11:17,695 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:11:17,695 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 03:11:17,695 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:11:17,698 - src.orchestrator.orchestrator - INFO - Uploaded 0 images
+2026-02-01 03:11:17,699 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:11:17,699 - src.orchestrator.orchestrator - INFO - Phase 4: Creating Pages
+2026-02-01 03:11:17,699 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:11:17,701 - src.orchestrator.orchestrator - INFO - Parsed content not available in state, skipping topological sort
+2026-02-01 03:11:17,701 - src.orchestrator.orchestrator - INFO - Creating folder structure: 2 folders
+2026-02-01 03:11:18,088 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:11:18,089 - src.orchestrator.orchestrator - INFO - Created folder page: Areas
+2026-02-01 03:11:18,810 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:11:18,811 - src.orchestrator.orchestrator - INFO - Created folder page: Areas/Life
+2026-02-01 03:11:19,115 - src.orchestrator.orchestrator - INFO - Creating 1 file pages
+2026-02-01 03:11:19,615 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:11:19,926 - src.orchestrator.orchestrator - INFO - Created 2 folder pages and 1 file pages
+2026-02-01 03:11:19,926 - src.orchestrator.orchestrator - INFO - Created 1 pages
+2026-02-01 03:11:19,926 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:11:19,926 - src.orchestrator.orchestrator - INFO - Phase 5: Populating Content
+2026-02-01 03:11:19,926 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:11:21,665 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-8135-a6db-efc4ff7d4b66/children "HTTP/1.1 200 OK"
+2026-02-01 03:11:21,976 - src.orchestrator.orchestrator - INFO - Populated content
+2026-02-01 03:11:21,976 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:11:21,977 - src.orchestrator.orchestrator - INFO - Phase 6: Verifying
+2026-02-01 03:11:21,977 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:11:22,213 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-8135-a6db-efc4ff7d4b66 "HTTP/1.1 200 OK"
+2026-02-01 03:11:22,214 - src.orchestrator.orchestrator - INFO - Verification complete
+2026-02-01 03:11:22,215 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:11:22,215 - src.orchestrator.orchestrator - INFO - Test Migration Completed Successfully!
+2026-02-01 03:11:22,215 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:11:22,218 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 03:11:22,218 - __main__ - INFO - 
+Report saved to: test_migration_report.json
+2026-02-01 03:11:22,218 - __main__ - INFO - 
+Test migration completed successfully!
+2026-02-01 03:11:58,091 - __main__ - INFO - Initializing modules...
+2026-02-01 03:11:58,158 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:11:58,158 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:11:58,158 - __main__ - INFO - STARTING TEST MIGRATION
+2026-02-01 03:11:58,158 - __main__ - INFO - ======================================================================
+2026-02-01 03:11:58,158 - __main__ - INFO - Vault: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note
+2026-02-01 03:11:58,158 - __main__ - INFO - Test Path: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking
+2026-02-01 03:11:58,158 - __main__ - INFO - Notion Parent Page: 2f65f71878e580f68cb6d77f8c611f86
+2026-02-01 03:11:58,158 - __main__ - INFO - Dry Run: False
+2026-02-01 03:12:01,322 - __main__ - INFO - Testing with 3 files from folder: /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking
+2026-02-01 03:12:01,324 - src.orchestrator.orchestrator - INFO - Starting test migration #11
+2026-02-01 03:12:01,325 - src.orchestrator.orchestrator - INFO - Testing with 3 files
+2026-02-01 03:12:01,325 - src.orchestrator.orchestrator - INFO - Dry run: False
+2026-02-01 03:12:01,329 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:12:01,330 - src.orchestrator.orchestrator - INFO - Phase 2: Parsing Markdown
+2026-02-01 03:12:01,330 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:12:01,371 - src.orchestrator.orchestrator - INFO - Parsed 3 files
+2026-02-01 03:12:01,371 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:12:01,371 - src.orchestrator.orchestrator - INFO - Phase 3: Uploading Images
+2026-02-01 03:12:01,371 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:12:11,940 - src.orchestrator.orchestrator - INFO - Uploaded 3 images
+2026-02-01 03:12:11,940 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:12:11,940 - src.orchestrator.orchestrator - INFO - Phase 4: Creating Pages
+2026-02-01 03:12:11,940 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:12:11,941 - src.orchestrator.orchestrator - INFO - Parsed content not available in state, skipping topological sort
+2026-02-01 03:12:11,941 - src.orchestrator.orchestrator - INFO - Creating folder structure: 2 folders
+2026-02-01 03:12:12,342 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:12:12,344 - src.orchestrator.orchestrator - INFO - Created folder page: Areas
+2026-02-01 03:12:13,068 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:12:13,068 - src.orchestrator.orchestrator - INFO - Created folder page: Areas/Cooking
+2026-02-01 03:12:13,370 - src.orchestrator.orchestrator - INFO - Creating 3 file pages
+2026-02-01 03:12:15,516 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:12:18,387 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:12:19,766 - httpx - INFO - HTTP Request: POST https://api.notion.com/v1/pages "HTTP/1.1 200 OK"
+2026-02-01 03:12:20,074 - src.orchestrator.orchestrator - INFO - Created 2 folder pages and 3 file pages
+2026-02-01 03:12:20,075 - src.orchestrator.orchestrator - INFO - Created 3 pages
+2026-02-01 03:12:20,075 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:12:20,075 - src.orchestrator.orchestrator - INFO - Phase 5: Populating Content
+2026-02-01 03:12:20,075 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:12:24,784 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-814e-b451-f7ea6f762d7a/children "HTTP/1.1 200 OK"
+2026-02-01 03:12:25,480 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-81ca-939f-fff1a3bcb115/children "HTTP/1.1 400 Bad Request"
+2026-02-01 03:12:26,713 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-81ca-939f-fff1a3bcb115/children "HTTP/1.1 400 Bad Request"
+2026-02-01 03:12:27,934 - httpx - INFO - HTTP Request: PATCH https://api.notion.com/v1/blocks/2f95f718-78e5-81ca-939f-fff1a3bcb115/children "HTTP/1.1 400 Bad Request"
+2026-02-01 03:12:27,934 - src.orchestrator.orchestrator - ERROR - Failed to populate /Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking/做菜日记.md: Content creation Failed. Fix the following: 
+Invalid URL for link.
+2026-02-01 03:12:27,940 - src.orchestrator.orchestrator - INFO - Populated content
+2026-02-01 03:12:27,941 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:12:27,941 - src.orchestrator.orchestrator - INFO - Phase 6: Verifying
+2026-02-01 03:12:27,941 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:12:28,208 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-814e-b451-f7ea6f762d7a "HTTP/1.1 200 OK"
+2026-02-01 03:12:31,285 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-81ca-939f-fff1a3bcb115 "HTTP/1.1 200 OK"
+2026-02-01 03:12:35,380 - httpx - INFO - HTTP Request: GET https://api.notion.com/v1/pages/2f95f718-78e5-81ed-9e41-d6eff1001054 "HTTP/1.1 200 OK"
+2026-02-01 03:12:35,382 - src.orchestrator.orchestrator - INFO - Verification complete
+2026-02-01 03:12:35,383 - src.orchestrator.orchestrator - INFO - 
+============================================================
+2026-02-01 03:12:35,383 - src.orchestrator.orchestrator - INFO - Test Migration Completed Successfully!
+2026-02-01 03:12:35,383 - src.orchestrator.orchestrator - INFO - ============================================================
+2026-02-01 03:12:35,387 - src.orchestrator.orchestrator - INFO - Report saved to: migration_report.json
+2026-02-01 03:12:35,387 - __main__ - INFO - 
+Report saved to: test_migration_report.json
+2026-02-01 03:12:35,387 - __main__ - INFO - 
+Test migration completed successfully!
+2026-02-01 03:14:44,752 - __main__ - INFO - Initializing modules...
+2026-02-01 03:14:44,823 - __main__ - INFO - All modules initialized successfully
+2026-02-01 03:14:46,431 - __main__ - INFO - 
+======================================================================
+2026-02-01 03:14:46,431 - __main__ - INFO - ROLLING BACK MIGRATION #11
+2026-02-01 03:14:46,431 - __main__ - INFO - ======================================================================
+2026-02-01 03:14:46,432 - src.orchestrator.orchestrator - WARNING - Rolling back migration #11
+2026-02-01 03:14:46,433 - src.orchestrator.orchestrator - INFO - Found 3 pages to delete
+2026-02-01 03:14:48,089 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-814e-b451-f7ea6f762d7a "HTTP/1.1 200 OK"
+2026-02-01 03:14:48,089 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-814e-b451-f7ea6f762d7a
+2026-02-01 03:14:49,181 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81ca-939f-fff1a3bcb115 "HTTP/1.1 200 OK"
+2026-02-01 03:14:49,182 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81ca-939f-fff1a3bcb115
+2026-02-01 03:14:50,659 - httpx - INFO - HTTP Request: DELETE https://api.notion.com/v1/blocks/2f95f718-78e5-81ed-9e41-d6eff1001054 "HTTP/1.1 200 OK"
+2026-02-01 03:14:50,661 - src.orchestrator.orchestrator - INFO - Deleted page 2f95f718-78e5-81ed-9e41-d6eff1001054
+2026-02-01 03:14:50,662 - src.orchestrator.orchestrator - INFO - Rollback complete: 3 deleted, 0 failed
+2026-02-01 03:14:50,667 - src.orchestrator.orchestrator - INFO - Image uploads preserved for reuse
+2026-02-01 03:14:50,668 - __main__ - INFO - 
+Rollback of migration #11 completed successfully

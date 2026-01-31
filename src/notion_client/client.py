@@ -145,6 +145,45 @@ class NotionClient:
             block_id=page_id
         )
 
+    def query_child_pages(self, parent_id: str, title: str) -> Optional[str]:
+        """
+        查询父页面下是否存在指定标题的子页面
+
+        Args:
+            parent_id: 父页面 ID
+            title: 要查找的页面标题
+
+        Returns:
+            如果找到返回页面 ID，否则返回 None
+        """
+        self.rate_limiter.acquire()
+
+        try:
+            # Query database or page children
+            response = self._api_call_with_retry(
+                self.client.blocks.children.list,
+                block_id=parent_id
+            )
+
+            # Search for matching title in child pages
+            for block in response.get("results", []):
+                if block.get("type") == "child_page":
+                    page_id = block.get("id")
+                    # Get page details to check title
+                    page_info = self.get_page(page_id)
+                    page_title = ""
+                    if "properties" in page_info and "title" in page_info["properties"]:
+                        title_prop = page_info["properties"]["title"]
+                        if "title" in title_prop and len(title_prop["title"]) > 0:
+                            page_title = title_prop["title"][0].get("plain_text", "")
+
+                    if page_title == title:
+                        return page_id
+
+            return None
+        except Exception:
+            return None
+
     def _api_call_with_retry(self, func, *args, max_retries: int = 3, **kwargs):
         """
         带重试的 API 调用

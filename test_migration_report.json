@@ -1,0 +1,34 @@
+{
+  "migration_id": 11,
+  "started_at": "2026-02-01T03:12:01.323173",
+  "completed_at": "2026-02-01T03:12:35.383542",
+  "duration_seconds": 34.060369,
+  "phase": "completed",
+  "files": {
+    "total": 3,
+    "successful": 2,
+    "failed": 1,
+    "skipped": 0,
+    "success_rate": "66.67%"
+  },
+  "images": {
+    "total": 162,
+    "uploaded": 162,
+    "failed": 0
+  },
+  "links": {
+    "total": 0,
+    "resolved": 0,
+    "broken": []
+  },
+  "errors": [
+    {
+      "file": "/Users/arianx/Library/Mobile Documents/iCloud~md~obsidian/Documents/iCloud Note/Areas/Cooking/做菜日记.md",
+      "error": "Content creation Failed. Fix the following: \nInvalid URL for link."
+    }
+  ],
+  "performance": {
+    "avg_file_time": "11.35s",
+    "api_calls": 0
+  }
+}

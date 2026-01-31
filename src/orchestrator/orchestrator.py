@@ -656,15 +656,34 @@ class MigrationOrchestrator:
         for parsed in parsed_data.values():
             all_images.extend(parsed.images)
 
-        # Batch upload
-        upload_map = self.uploader.upload_all(
-            all_images,
-            max_workers=self.config.rate_limit.max_concurrent_requests
-        )
+        # Check which images are already uploaded
+        upload_map = {}
+        images_to_upload = []
 
-        # Save upload records
-        for img_path, upload_id in upload_map.items():
-            self.state.save_image_upload(img_path, upload_id)
+        for img_ref in all_images:
+            if img_ref.resolved_path:
+                # Check if image already uploaded in database
+                existing_upload_id = self.state.get_image_upload(img_ref.resolved_path)
+                if existing_upload_id:
+                    upload_map[img_ref.resolved_path] = existing_upload_id
+                    logger.info(f"Reusing existing upload for: {img_ref.file_name}")
+                else:
+                    images_to_upload.append(img_ref)
+
+        # Batch upload only new images
+        if images_to_upload:
+            logger.info(f"Uploading {len(images_to_upload)} new images (skipped {len(upload_map)} already uploaded)")
+            new_uploads = self.uploader.upload_all(
+                images_to_upload,
+                max_workers=self.config.rate_limit.max_concurrent_requests
+            )
+
+            # Save upload records and merge with existing
+            for img_path, upload_id in new_uploads.items():
+                self.state.save_image_upload(img_path, upload_id)
+                upload_map[img_path] = upload_id
+        else:
+            logger.info(f"All {len(upload_map)} images already uploaded, skipping upload phase")
 
         return upload_map
 
@@ -721,14 +740,25 @@ class MigrationOrchestrator:
                         else:
                             folder_parent_id = folder_page_map.get(parent_folder, self.config.notion.parent_page_id)
 
-                        # Create folder page
+                        # Check if folder already exists in Notion
                         folder_name = folder.split('/')[-1]
-                        folder_page_id = self.notion.create_page(
-                            title=f"📁 {folder_name}",
-                            parent_id=folder_parent_id
-                        )
-                        folder_page_map[folder] = folder_page_id
-                        logger.info(f"Created folder page: {folder}")
+                        folder_title = f"📁 {folder_name}"
+
+                        existing_folder_id = self.notion.query_child_pages(folder_parent_id, folder_title)
+
+                        if existing_folder_id:
+                            # Folder already exists, reuse it
+                            folder_page_map[folder] = existing_folder_id
+                            logger.info(f"Reusing existing folder page: {folder}")
+                        else:
+                            # Create new folder page
+                            folder_page_id = self.notion.create_page(
+                                title=folder_title,
+                                parent_id=folder_parent_id
+                            )
+                            folder_page_map[folder] = folder_page_id
+                            logger.info(f"Created folder page: {folder}")
+
                         time.sleep(self.config.rate_limit.request_delay)
 
                     except Exception as e:

@@ -388,6 +388,24 @@ class StateManager:
         """)
         return {row[0]: row[1] for row in cursor.fetchall()}
 
+    def get_image_upload(self, local_path: str) -> Optional[str]:
+        """
+        Get upload ID for a specific image.
+
+        Args:
+            local_path: Local image path
+
+        Returns:
+            Upload ID if found, None otherwise
+        """
+        cursor = self.conn.execute("""
+            SELECT notion_upload_id FROM images
+            WHERE local_path = ? AND status = 'uploaded'
+            LIMIT 1
+        """, (local_path,))
+        row = cursor.fetchone()
+        return row[0] if row else None
+
     def get_scanned_files(self, migration_id: int) -> List:
         """
         Get scanned files.

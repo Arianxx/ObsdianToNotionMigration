@@ -607,11 +607,21 @@ class TestMigrationOrchestrator:
 
     def test_phase_create_pages(self, orchestrator, mock_components):
         """Test _phase_create_pages method"""
-        # Setup files
-        files = [
-            Mock(path="/vault/note1.md", name="note1"),
-            Mock(path="/vault/note2.md", name="note2")
-        ]
+        # Setup files with proper attributes (not nested Mocks)
+        file1 = Mock()
+        file1.path = "/vault/note1.md"
+        file1.name = "note1"
+        file1.folder = "/"
+
+        file2 = Mock()
+        file2.path = "/vault/note2.md"
+        file2.name = "note2"
+        file2.folder = "/"
+
+        files = [file1, file2]
+
+        # Mock state manager to return None for parsed content (skip topological sort)
+        mock_components["state_manager"].get_parsed_content.return_value = None
 
         # Mock notion client
         mock_components["notion_client"].create_page.side_effect = ["page-id-1", "page-id-2"]
@@ -619,10 +629,55 @@ class TestMigrationOrchestrator:
         # Call phase
         page_id_map = orchestrator._phase_create_pages(files)
 
-        # Verify
+        # Verify (page_id_map uses file.name as key, not file.path)
         assert len(page_id_map) == 2
-        assert page_id_map["/vault/note1.md"] == "page-id-1"
-        assert page_id_map["/vault/note2.md"] == "page-id-2"
+        assert page_id_map["note1"] == "page-id-1"
+        assert page_id_map["note2"] == "page-id-2"
+
+    def test_phase_create_pages_with_intermediate_folders(self, orchestrator, mock_components):
+        """Test _phase_create_pages creates intermediate parent folders"""
+        # Enable folder structure preservation
+        orchestrator.config.migration.preserve_folder_structure = True
+
+        # Setup files - only file in Areas/Life/Todo.md, no files directly in Areas/
+        file1 = Mock()
+        file1.path = "/vault/Areas/Life/Todo.md"
+        file1.name = "Todo"
+        file1.folder = "Areas/Life"
+
+        files = [file1]
+
+        # Mock state manager to return None for parsed content (skip topological sort)
+        mock_components["state_manager"].get_parsed_content.return_value = None
+
+        # Mock notion client - should create: Areas folder, Areas/Life folder, Todo page
+        mock_components["notion_client"].create_page.side_effect = [
+            "folder-areas-id",      # Areas folder
+            "folder-life-id",       # Areas/Life folder
+            "page-todo-id"          # Todo.md page
+        ]
+
+        # Call phase
+        page_id_map = orchestrator._phase_create_pages(files)
+
+        # Verify all 3 pages were created (2 folders + 1 file)
+        assert mock_components["notion_client"].create_page.call_count == 3
+
+        # Verify the file page was mapped (page_id_map uses file.name as key)
+        assert page_id_map["Todo"] == "page-todo-id"
+
+        # Verify folder hierarchy was created in correct order
+        calls = mock_components["notion_client"].create_page.call_args_list
+
+        # First call: Create Areas folder under root
+        assert "📁 Areas" in str(calls[0])
+
+        # Second call: Create Life folder under Areas
+        assert "📁 Life" in str(calls[1])
+
+        # Third call: Create Todo page under Life
+        assert "Todo" in str(calls[2])
+        assert "📁" not in str(calls[2])  # File page should not have folder emoji
 
     def test_phase_populate_content(self, orchestrator, mock_components):
         """Test _phase_populate_content method"""
