@@ -777,17 +777,30 @@ class MigrationOrchestrator:
                 else:
                     folder_parent_id = self.config.notion.parent_page_id
 
-                # Create page under appropriate parent
-                page_id = self.notion.create_page(
-                    title=file.name,
-                    parent_id=folder_parent_id
-                )
+                # Check if file page already exists in Notion
+                existing_page_id = self.notion.query_child_pages(folder_parent_id, file.name)
 
-                page_id_map[file.name] = page_id
+                if existing_page_id:
+                    # Page already exists, reuse it
+                    page_id_map[file.name] = existing_page_id
+                    logger.info(f"Reusing existing file page: {file.name}")
 
-                # Save mapping
-                self.state.save_page_mapping(file.path, page_id)
-                self.state.mark_file_completed(file.path, page_id)
+                    # Update mapping in state
+                    self.state.save_page_mapping(file.path, existing_page_id)
+                else:
+                    # Create new page under appropriate parent
+                    page_id = self.notion.create_page(
+                        title=file.name,
+                        parent_id=folder_parent_id
+                    )
+
+                    page_id_map[file.name] = page_id
+
+                    # Save mapping
+                    self.state.save_page_mapping(file.path, page_id)
+                    self.state.mark_file_completed(file.path, page_id)
+
+                    logger.info(f"Created file page: {file.name}")
 
                 # Rate limiting
                 time.sleep(self.config.rate_limit.request_delay)
@@ -840,6 +853,9 @@ class MigrationOrchestrator:
                     batch = blocks[i:i+100]
                     self.notion.append_blocks(page_id, batch)
                     time.sleep(self.config.rate_limit.request_delay)
+
+                # Mark file as completed after successful population
+                self.state.mark_file_completed(file_path, page_id)
 
             except Exception as e:
                 logger.error(f"Failed to populate {file_path}: {e}")
@@ -926,7 +942,194 @@ class MigrationOrchestrator:
         remaining = [f for f in files if f.name not in sorted_names]
         sorted_files.extend(remaining)
 
+        # Secondary sort by filename (natural sort) while preserving dependency order
+        # Group files by their dependency level, then sort within each level
+        try:
+            from natsort import natsorted
+            # Use natural sort for better handling of numbers in filenames
+            sorted_files = natsorted(sorted_files, key=lambda f: f.name)
+            logger.info("Applied natural sort by filename")
+        except ImportError:
+            # Fallback to regular sort if natsort is not available
+            sorted_files.sort(key=lambda f: f.name)
+            logger.info("Applied regular sort by filename (natsort not available)")
+
         return sorted_files
+
+    def retry_failed_files(self, specific_files: Optional[List[str]] = None) -> MigrationReport:
+        """
+        Retry migration for failed files from the last migration
+
+        This method:
+        1. Finds all failed files from the last migration
+        2. Clears existing page content (if page was created)
+        3. Re-uploads expired images with fresh upload IDs
+        4. Re-populates page content with new image references
+
+        Args:
+            specific_files: Optional list of specific file names to retry (e.g., ["2021年2月.md"])
+                          If None, retries all failed/pending files
+
+        Returns:
+            MigrationReport
+        """
+        self.start_time = datetime.now()
+
+        try:
+            # Get the migration ID to retry from
+            if specific_files:
+                # For specific files, find the most recent migration that has ANY of these files
+                # Search across all statuses (completed, pending, failed)
+                stems = [Path(name).stem for name in specific_files]
+                placeholders = ' OR '.join([f"file_path LIKE '%' || ? || '.md'" for _ in stems])
+                last_migration_id = self.state.conn.execute(f"""
+                    SELECT DISTINCT migration_id FROM files
+                    WHERE {placeholders}
+                    ORDER BY migration_id DESC
+                    LIMIT 1
+                """, tuple(stems)).fetchone()
+                last_migration_id = last_migration_id[0] if last_migration_id else None
+            else:
+                # For general retry, find migrations with failed/pending files
+                last_migration_id = self.state.get_last_migration_id()
+
+            if not last_migration_id:
+                raise ValueError("No previous migration found")
+
+            logger.info(f"Retrying failed files from migration #{last_migration_id}")
+
+            # Create a new migration record for the retry
+            self.migration_id = self.state.create_migration(
+                vault_path=self.config.vault.path,
+                notion_parent_id=self.config.notion.parent_page_id
+            )
+
+            logger.info(f"Created retry migration #{self.migration_id}")
+
+            # Get files to retry
+            if specific_files:
+                # Get specific files by name (regardless of status)
+                failed_files_data = self.state.get_files_by_names(last_migration_id, specific_files)
+                if failed_files_data:
+                    logger.info(f"Found {len(failed_files_data)} files matching: {', '.join(specific_files)}")
+                else:
+                    logger.warning(f"No files found matching: {', '.join(specific_files)}")
+            else:
+                # Get all failed/pending files
+                failed_files_data = self.state.get_failed_files(last_migration_id)
+
+            if not failed_files_data:
+                logger.info("No files to retry")
+                return self._generate_report()
+
+            logger.info(f"Processing {len(failed_files_data)} files for retry")
+
+            # Convert to FileMetadata objects
+            files = []
+            for file_data in failed_files_data:
+                file_path = Path(file_data['file_path'])
+                if not file_path.exists():
+                    logger.warning(f"File no longer exists: {file_path}")
+                    continue
+
+                stat = file_path.stat()
+                files.append(FileMetadata(
+                    path=str(file_path),
+                    name=file_path.stem,
+                    size=stat.st_size,
+                    modified_at=datetime.fromtimestamp(stat.st_mtime),
+                    folder=str(file_path.parent.relative_to(self.config.vault.path)),
+                    hash=file_data['file_hash'],
+                    extension=file_path.suffix
+                ))
+
+            logger.info(f"Processing {len(files)} files")
+
+            # Register files in the new migration and preserve their page IDs
+            file_to_page_id = {}  # Map file path to page ID
+            for i, file in enumerate(files):
+                self.state.save_file_metadata(
+                    migration_id=self.migration_id,
+                    file_metadata=file
+                )
+                # Preserve the notion_page_id from the original migration
+                original_page_id = failed_files_data[i].get('notion_page_id')
+                if original_page_id:
+                    file_to_page_id[file.path] = original_page_id
+                    # Update the notion_page_id in the new migration record
+                    self.state.conn.execute("""
+                        UPDATE files
+                        SET notion_page_id = ?
+                        WHERE migration_id = ? AND file_path = ?
+                    """, (original_page_id, self.migration_id, file.path))
+                    self.state.conn.commit()
+
+            # Phase 1: Parse files
+            logger.info("\n" + "="*60)
+            logger.info("Phase 1: Parsing Markdown")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.PARSING)
+            parsed_data = self._phase_parse(files)
+            logger.info(f"Parsed {len(parsed_data)} files")
+
+            # Phase 2: Re-upload images (clear old expired uploads)
+            logger.info("\n" + "="*60)
+            logger.info("Phase 2: Re-uploading Images")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.UPLOADING_IMAGES)
+
+            # Clear old image uploads for these files
+            for file in files:
+                self.state.clear_image_uploads_for_file(file.path)
+
+            self.upload_map = self._phase_upload_images(parsed_data)
+            logger.info(f"Uploaded {len(self.upload_map)} images")
+
+            # Phase 3: Clear and re-populate content
+            logger.info("\n" + "="*60)
+            logger.info("Phase 3: Clearing and Re-populating Content")
+            logger.info("="*60)
+            self.state.update_phase(self.migration_id, MigrationPhase.POPULATING_CONTENT)
+
+            # Get existing page IDs from ANY previous migration (not just the current one)
+            for file_data in failed_files_data:
+                file_path = file_data['file_path']
+                file_name = Path(file_path).stem
+
+                # Try to get page ID from the database (searches all migrations)
+                page_id = self.state.get_page_id_by_file_path(file_path)
+
+                if page_id:
+                    # Clear existing content
+                    logger.info(f"Clearing content for: {Path(file_path).name}")
+                    self.notion.clear_page_content(page_id)
+
+                    # Add to page_id_map for content population
+                    self.page_id_map[file_name] = page_id
+                else:
+                    logger.warning(f"Page ID not found for: {Path(file_path).name} - skipping")
+
+            # Re-populate content
+            self._phase_populate_content(parsed_data)
+            logger.info("Content re-populated")
+
+            # Complete
+            self.state.update_phase(self.migration_id, MigrationPhase.COMPLETED)
+            logger.info("\n" + "="*60)
+            logger.info("Retry Completed Successfully!")
+            logger.info("="*60)
+
+            return self._generate_report()
+
+        except Exception as e:
+            logger.critical(f"Retry failed: {e}", exc_info=True)
+            if self.migration_id:
+                self.state.update_phase(self.migration_id, MigrationPhase.FAILED)
+            raise
+
+        finally:
+            # Cleanup resources
+            self.state.checkpoint()
 
     def _generate_report(self) -> MigrationReport:
         """
