@@ -49,6 +49,17 @@ data/state/*.db
 data/state/*.db-journal
 logs/*.log
 migration_report.json
+retry_migration_report.json
+test_migration_report.json
+
+# Database files
+*.db
+*.db-journal
+*.db.backup*
+
+# Log files
+*.log
+migration.log
 
 # Configuration
 config.yaml
@@ -59,3 +70,12 @@ config.yaml
 *.tmp
 *.bak
 .cache/
+
+# Documentation (generated/temporary)
+MIGRATION_FIXES.md
+GIT-COMMIT-SUMMARY.md
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml
