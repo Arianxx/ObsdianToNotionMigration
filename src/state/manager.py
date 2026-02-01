@@ -8,6 +8,7 @@ supporting checkpoint recovery and progress tracking.
 import sqlite3
 from datetime import datetime
 from typing import List, Dict, Optional
+from pathlib import Path
 
 
 class StateManager:
@@ -460,6 +461,125 @@ class StateManager:
         self.conn.execute("""
             DELETE FROM migrations WHERE id = ?
         """, (migration_id,))
+        self.conn.commit()
+
+    def get_last_migration_id(self) -> Optional[int]:
+        """
+        Get the ID of the last completed full migration (not retry)
+
+        Returns:
+            Migration ID or None if no migrations exist
+        """
+        # First, try to find the EARLIEST migration with failed or pending files
+        # (This is the original migration that needs retry)
+        cursor = self.conn.execute("""
+            SELECT DISTINCT migration_id FROM files
+            WHERE status IN ('failed', 'pending')
+            ORDER BY migration_id ASC
+            LIMIT 1
+        """)
+        row = cursor.fetchone()
+        if row:
+            return row[0]
+
+        # If no failed/pending files, return the last migration
+        cursor = self.conn.execute("""
+            SELECT id FROM migrations
+            ORDER BY started_at DESC
+            LIMIT 1
+        """)
+        row = cursor.fetchone()
+        return row['id'] if row else None
+
+    def get_failed_files(self, migration_id: int) -> List[Dict]:
+        """
+        Get all failed or pending files from a migration
+
+        Args:
+            migration_id: Migration ID
+
+        Returns:
+            List of failed/pending file records with file_path, file_hash, notion_page_id, error_message
+        """
+        cursor = self.conn.execute("""
+            SELECT file_path, file_hash, notion_page_id, error_message
+            FROM files
+            WHERE migration_id = ? AND status IN ('failed', 'pending')
+        """, (migration_id,))
+
+        return [dict(row) for row in cursor.fetchall()]
+
+    def get_page_id_by_file_path(self, file_path: str) -> Optional[str]:
+        """
+        Get the Notion page ID for a file from any previous migration
+        This searches across all migrations to find the most recent page ID
+
+        Args:
+            file_path: Path to the file
+
+        Returns:
+            Notion page ID if found, None otherwise
+        """
+        cursor = self.conn.execute("""
+            SELECT notion_page_id
+            FROM files
+            WHERE file_path = ? AND notion_page_id IS NOT NULL
+            ORDER BY migration_id DESC
+            LIMIT 1
+        """, (file_path,))
+
+        row = cursor.fetchone()
+        return row['notion_page_id'] if row else None
+
+    def get_files_by_names(self, migration_id: int, file_names: List[str]) -> List[Dict]:
+        """
+        Get files by their names (stems) from any migration
+        This is used for targeted retry of specific files
+        Searches across ALL file statuses (completed, failed, pending) and ALL migrations
+        Returns the most recent version of each file
+
+        Args:
+            migration_id: Migration ID (not used, kept for compatibility)
+            file_names: List of file names (with or without extension, e.g., ["2021年2月.md", "2022年3月"])
+
+        Returns:
+            List of file records with file_path, file_hash, notion_page_id, error_message, status
+        """
+        # Extract stems from file names (remove extensions if present)
+        stems = [Path(name).stem for name in file_names]
+
+        results = []
+        for stem in stems:
+            # Find the most recent version of this file across all migrations
+            cursor = self.conn.execute("""
+                SELECT file_path, file_hash, notion_page_id, error_message, status
+                FROM files
+                WHERE file_path LIKE ?
+                ORDER BY migration_id DESC
+                LIMIT 1
+            """, (f"%/{stem}.md",))
+
+            row = cursor.fetchone()
+            if row:
+                results.append(dict(row))
+
+        return results
+
+    def clear_image_uploads_for_file(self, file_path: str) -> None:
+        """
+        Clear image upload records for a specific file
+        This is used when retrying failed files to force re-upload of expired images
+
+        Args:
+            file_path: Path to the file
+        """
+        # Note: This is a simplified implementation
+        # In a more sophisticated version, we would track which images belong to which files
+        # For now, we'll just mark all images as pending to force re-upload
+        self.conn.execute("""
+            UPDATE images SET status = 'pending', notion_upload_id = NULL
+            WHERE status = 'uploaded'
+        """)
         self.conn.commit()
 
     def checkpoint(self) -> None:

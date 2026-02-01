@@ -533,6 +533,63 @@ def cmd_status(args: argparse.Namespace) -> int:
         return 1
 
 
+def cmd_retry(args: argparse.Namespace) -> int:
+    """
+    Retry failed files from previous migration
+
+    Args:
+        args: Parsed command-line arguments
+
+    Returns:
+        Exit code (0 for success, 1 for failure)
+    """
+    logger = logging.getLogger(__name__)
+
+    try:
+        # Load configuration
+        logger.info(f"Loading configuration from: {args.config}")
+        config = ConfigManager.load(args.config)
+
+        # Setup logging
+        setup_logging(config)
+
+        # Initialize modules
+        orchestrator = initialize_modules(config)
+
+        # Execute retry
+        logger.info("\n" + "=" * 70)
+        logger.info("RETRYING FAILED FILES")
+        logger.info("=" * 70)
+
+        # Get specific files if provided
+        specific_files = args.files if hasattr(args, 'files') and args.files else None
+        if specific_files:
+            logger.info(f"Retrying specific files: {', '.join(specific_files)}")
+
+        report = orchestrator.retry_failed_files(specific_files=specific_files)
+
+        # Print report
+        print_report(report)
+
+        # Save report to file
+        report_path = Path("retry_migration_report.json")
+        with open(report_path, 'w', encoding='utf-8') as f:
+            json.dump(report.to_dict(), f, indent=2, ensure_ascii=False)
+
+        logger.info(f"\nReport saved to: {report_path}")
+
+        if report.failed_files == 0:
+            logger.info("\nRetry completed successfully!")
+            return 0
+        else:
+            logger.warning(f"\nRetry completed with {report.failed_files} failures")
+            return 1
+
+    except Exception as e:
+        logger.critical(f"Retry failed with error: {e}", exc_info=True)
+        return 1
+
+
 def main() -> int:
     """
     Main entry point
@@ -667,6 +724,24 @@ Examples:
         help='Path to configuration file (default: config.yaml)'
     )
 
+    # Retry command
+    retry_parser = subparsers.add_parser(
+        'retry',
+        help='Retry failed files from previous migration'
+    )
+    retry_parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml)'
+    )
+    retry_parser.add_argument(
+        '--files',
+        type=str,
+        nargs='+',
+        help='Specific file names to retry (e.g., "2021年2月.md" "2022年3月.md"). If not specified, retries all failed/pending files.'
+    )
+
     # Parse arguments
     args = parser.parse_args()
 
@@ -681,6 +756,8 @@ Examples:
         return cmd_rollback(args)
     elif args.command == 'status':
         return cmd_status(args)
+    elif args.command == 'retry':
+        return cmd_retry(args)
     else:
         parser.print_help()
         return 1

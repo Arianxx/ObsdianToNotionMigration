@@ -184,6 +184,34 @@ class NotionClient:
         except Exception:
             return None
 
+    def clear_page_content(self, page_id: str) -> None:
+        """
+        清空页面的所有内容块（保留页面本身）
+
+        Args:
+            page_id: 页面 ID
+        """
+        self.rate_limiter.acquire()
+
+        try:
+            # Get all blocks in the page
+            response = self._api_call_with_retry(
+                self.client.blocks.children.list,
+                block_id=page_id
+            )
+
+            # Delete each block
+            for block in response.get("results", []):
+                block_id = block.get("id")
+                self.rate_limiter.acquire()
+                self._api_call_with_retry(
+                    self.client.blocks.delete,
+                    block_id=block_id
+                )
+        except Exception as e:
+            # If clearing fails, log but don't fail the operation
+            print(f"Warning: Failed to clear page content: {e}")
+
     def _api_call_with_retry(self, func, *args, max_retries: int = 3, **kwargs):
         """
         带重试的 API 调用
